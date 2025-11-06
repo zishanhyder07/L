@@ -1,0 +1,84 @@
+package models;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.UUID;
+import interfaces.IEvents;
+
+/**
+ * Event
+ *
+ * Lets you set scheduled events over date ranges
+ * @author Charles C
+ *
+ */
+
+public class Event implements Serializable, IEvents {
+    private UUID id; //Unique ID for this event
+    private String name; //Event name (shown to users)
+    private String description; //Short description for listings
+    private LocalDate startDate; //Start date
+    private LocalDate endDate; //End date
+
+    //Noarg constructor for serializers/builders
+    public Event() {}
+
+    //Convenience constructor to set core details
+    public Event(UUID id, String name, String description, LocalDate startDate, LocalDate endDate) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
+
+    //Get event ID
+    public UUID getId() {
+        return id;
+    }
+
+    //Set event ID
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    //Get event name
+    public String getName() {
+        return name;
+    }
+
+    //Set event name
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    //Get description
+    public String getDescription() {
+        return description;
+    }
+
+    //Set description
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    //Get start date
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    //Set start date
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
+
+    //Get end date
+    public LocalDate getEndDate() {
+        return endDate;
+    }
+
+    //Set end date
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
+    }
+}
