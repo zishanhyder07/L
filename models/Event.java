@@ -2,6 +2,7 @@ package models;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.Objects;
 import java.util.UUID;
 import interfaces.IEvents;
 
@@ -20,10 +21,10 @@ public class Event implements Serializable, IEvents {
     private LocalDate startDate; //Start date
     private LocalDate endDate; //End date
 
-    //Noarg constructor for serializers/builders
+    //Empty constructor
     public Event() {}
 
-    //Convenience constructor to set core details
+    //Constructor that sets everything at once
     public Event(UUID id, String name, String description, LocalDate startDate, LocalDate endDate) {
         this.id = id;
         this.name = name;
@@ -80,5 +81,18 @@ public class Event implements Serializable, IEvents {
     //Set end date
     public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
+    }
+
+    //Checks equal by id so maps and sets don't get confused with eachother
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Event)) {
+            return false;
+        }
+        Event event = (Event) o;
+        return Objects.equals(id, event.id);
     }
 }
