@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
-import interfaces.IEvents;
 
 /**
  * Event
@@ -14,7 +13,7 @@ import interfaces.IEvents;
  *
  */
 
-public class Event implements Serializable, IEvents {
+public class Event implements Serializable {
     private UUID id; //Unique ID for this event
     private String name; //Event name (shown to users)
     private String description; //Short description for listings
