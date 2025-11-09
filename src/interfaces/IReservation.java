@@ -2,12 +2,25 @@ package interfaces;
 
 import java.util.List;
 
+/**
+ * Interface defining operations related to creating, viewing, and canceling reservations.
+ */
+
 public interface IReservation {
 
-    Reservation makeReservation(int userId, int showId, List<SeatIdentifier> seats throws ReservationException);
+    /**
+     * Books one or more seats for a show.
+     */
+    Reservation makeReservation(int userId, int showId, List<SeatIdentifier> seats) throws ReservationException;
 
+    /**
+     * Cancels an active reservation.
+     */
     boolean cancelReservation(int reservationId, int userId) throws AuthorizationException;
 
+    /**
+     * Lists all reservations made by a specific user.
+     */
     List<Reservation> listReservationsForUser(int userId);
 
 }

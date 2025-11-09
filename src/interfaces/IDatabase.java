@@ -1,5 +1,7 @@
 package interfaces;
-
+/**
+ * Interface defining database persistence operations.
+ */
 public interface IDatabase {
 
     void saveUser(User user);
