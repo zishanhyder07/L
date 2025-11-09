@@ -33,10 +33,5 @@ public interface IDatabase {
 
     // Add or update an event
     UUID upsertEvent(Event e);
-
-    // Add or update a seating chart
-    UUID upsertSeatingChart(SeatingChart c);
-
-    // Add or update a timeslot
-    UUID upsertTimeslot(Timeslot t);
+  
 }
