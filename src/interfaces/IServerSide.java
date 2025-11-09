@@ -3,7 +3,9 @@ package interfaces;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Map;
-
+/**
+ * Interface for administrative server-side management.
+ */
 public interface IServerSide {
 
     void createShow(String name, LocalDate date, LocalTime time, int seatingChartId);
