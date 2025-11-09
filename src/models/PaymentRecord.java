@@ -9,6 +9,7 @@ import java.util.UUID;
  * PaymentRecord
  *
  * Records a payment related to a reservation without external gateway details.
+ * 
  * @author Charles C
  *
  */

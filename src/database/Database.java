@@ -17,14 +17,16 @@ import java.util.*;
  * 
  * Data is stored in memory (ArrayLists) and saved to disk when needed,
  * so the data persists even when the program restarts.
+ * 
  * @author Charles C
  *
  */
+
 public class Database implements IDatabase {
     
-    private ArrayList<Event> events = new ArrayList<>();           // All shows/performances
-    private ArrayList<Timeslot> timeslots = new ArrayList<>();     // All date/times for showings
-    private ArrayList<SeatingChart> charts = new ArrayList<>();    // All theater layouts
+    private ArrayList<Event> events = new ArrayList<>(); // All shows/performances
+    private ArrayList<Timeslot> timeslots = new ArrayList<>(); // All date/times for showings
+    private ArrayList<SeatingChart> charts = new ArrayList<>(); // All theater layouts
     private ArrayList<Reservation> reservations = new ArrayList<>(); // All customer bookings
     
     //This handles saving/loading data from a file on disk

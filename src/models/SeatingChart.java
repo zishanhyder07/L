@@ -37,6 +37,7 @@ public class SeatingChart implements Serializable {
         this.name = name;
     }
 
+    // Set a seat at a specific row/column
     public static SeatingChart createLoebPlayhouse() {
         SeatingChart chart = new SeatingChart(UUID.randomUUID(), "LOEB_PLAYHOUSE", 26, 31, "Loeb Playhouse Main Floor");
         String[] rowLabels = { "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",

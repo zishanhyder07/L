@@ -10,6 +10,7 @@ import java.util.UUID;
  * Timeslot
  *
  * Represents a scheduled date and time for an event with a seating chart.
+ * 
  * @author Charles C
  *
  */

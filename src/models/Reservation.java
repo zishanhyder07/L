@@ -9,6 +9,7 @@ import java.util.*;
  * Reservation
  *
  * Represents a booking made by a user for a timeslot and specific seats.
+ * 
  * @author Charles C
  *
  */
