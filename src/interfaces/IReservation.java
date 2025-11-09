@@ -1,5 +1,6 @@
 package interfaces;
 
+import models.*;
 import java.util.List;
 
 /**

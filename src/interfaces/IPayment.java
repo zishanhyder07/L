@@ -1,4 +1,7 @@
 package interfaces;
+
+import models.*;
+
 /**
  * Interface for simulating or processing payments.
  */
