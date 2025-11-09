@@ -4,8 +4,8 @@ package interfaces;
  */
 public interface IDatabase {
 
-    void saveUser(User user);
-    void saveReservation(Reservation reservation);
+    void saveUser(User user); //create User
+    void saveReservation(Reservation reservation); 
     void saveShow(Show show);
 
     User loadUser(int userId);
