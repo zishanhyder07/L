@@ -1,4 +1,5 @@
 package interfaces;
+import models.*;
 
 import javax.naming.AuthenticationException;
 

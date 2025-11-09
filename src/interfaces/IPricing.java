@@ -1,4 +1,7 @@
 package interfaces;
+
+import models.*;
+
 /**
  * Interface for computing prices and managing variable pricing schemes.
  */

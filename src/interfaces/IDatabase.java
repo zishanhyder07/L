@@ -1,4 +1,6 @@
 package interfaces;
+
+import models.*;
 /**
  * Interface defining database persistence operations.
  */
