@@ -1,17 +1,37 @@
 package interfaces;
+import models.*;
+import java.io.IOException;
+import java.util.List;
+import java.util.UUID;
+
 /**
- * Interface defining database persistence operations.
+ * IDatabase Interface
+ *
+ * Defines the core database operations for the theater booking system.
+ * Includes methods for saving/loading data, seat management, and event/timeslot/chart CRUD.
+ *
+ * @author Charles C
+ * 
  */
+
 public interface IDatabase {
 
-    void saveUser(User user); //create User
-    void saveReservation(Reservation reservation); 
-    void saveShow(Show show);
+    // Save all data to file
+    void save() throws IOException;
 
-    User loadUser(int userId);
-    List<Reservation> loadReservationsForUser(int userId);
-    List<Show> loadAllShows();
+    // Load all data from file
+    void load() throws IOException, ClassNotFoundException;
 
-    void persistToDisk();
-    void loadFromDisk();
+    // Get available seats for a timeslot
+    List<Seat> getAvailableSeats(UUID timeslotId);
+
+    // Book seats for a user
+    Reservation bookSeats(UUID userId, UUID timeslotId, List<String> seatIds);
+
+    // Cancel a reservation
+    boolean cancelReservation(UUID reservationId);
+
+    // Add or update an event
+    UUID upsertEvent(Event e);
+  
 }
