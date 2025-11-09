@@ -148,6 +148,61 @@ Add later
 **Relationships:**
 - Consulted by pricing logic in later roles/phases; current base pricing is embedded in `Database.bookSeats`
 
+### models/User
+**Functionality:**
+- Represents a user in the system (email, hashed password, name, role)
+- Stores only secure hashed password — no plain text storage
+- Serializable to support future persistence integration
+
+**Tested by:**
+- Manual login & registration test flow (future automated tests planned)
+
+**Relationships:**
+- Used by login.UserService to create and lookup user accounts
+- Will later integrate with database storage layer (DB team)
+
+### models/AuthToken
+**Functionality:**
+- Lightweight authentication token created after successful login
+- Tracks the authenticated user and login timestamp
+- Enables session handling without exposing sensitive info
+
+**Tested by:**
+- Manual login workflow (token creation & use)
+- Future UI session testing
+
+**Relationships:**
+- Returned by UserService.login when credentials are valid
+- Used to indicate valid authenticated sessions
+
+## services/UserService
+**Functionality:**
+- Handles user registration and login authentication
+Temporary in-memory user store to avoid conflicts with DB module
+Hashes passwords and verifies login credentials
+Provides user lookup & validation methods
+
+**Tested by:**
+- Manual account creation and login verification
+- Future phases will include JUnit authentication tests
+
+**Relationships:**
+- Uses User to store account info
+- Uses PasswordUtils to hash & verify passwords
+- Will later delegate data storage to Database module (Role 1)
+
+## utils/PasswordUtils
+**Functionality:**
+- Secure password hashing using SHA-256 and Base64 encoding
+- Verifies plain input vs. stored password hash
+
+**Tested by:**
+- Manual password match & mismatch check
+- Future integration and unit tests planned
+
+**Relationships:**
+- Used exclusively by UserService for credential security
+
 ### interfaces/IDatabase
 **Functionality:**
 - Contract for database operations (save/load, availability, booking/cancel, upserts)
