@@ -175,7 +175,7 @@ Add later
 - Returned by UserService.login when credentials are valid
 - Used to indicate valid authenticated sessions
 
-## services/UserService
+### services/UserService
 **Functionality:**
 - Handles user registration and login authentication
 Temporary in-memory user store to avoid conflicts with DB module
@@ -191,7 +191,7 @@ Provides user lookup & validation methods
 - Uses PasswordUtils to hash & verify passwords
 - Will later delegate data storage to Database module (Role 1)
 
-## utils/PasswordUtils
+### utils/PasswordUtils
 **Functionality:**
 - Secure password hashing using SHA-256 and Base64 encoding
 - Verifies plain input vs. stored password hash
