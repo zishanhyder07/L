@@ -17,6 +17,12 @@ This project implements a comprehensive theater booking system for Purdue's Loeb
 
 ---
 
+## Who submitted which part
+
+Phase 1: Charles C. submitted on Vocareum
+
+---
+
 ## How to Start
 
 Add later
