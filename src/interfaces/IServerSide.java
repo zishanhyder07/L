@@ -6,6 +6,9 @@ import java.time.LocalTime;
 import java.util.Map;
 /**
  * Interface for administrative server-side management.
+ *
+ * @author Zishan Hyder, L21
+ * @version November 10, 2025
  */
 public interface IServerSide {
 

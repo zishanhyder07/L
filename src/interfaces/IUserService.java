@@ -5,6 +5,8 @@ import javax.naming.AuthenticationException;
 
 /**
  * Interface defining user account operations such as registration, login, and account management.
+ * @author Zishan Hyder, L21
+ * @version November 10, 2025
  */
 public interface IUserService {
 

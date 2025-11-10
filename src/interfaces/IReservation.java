@@ -5,6 +5,8 @@ import java.util.List;
 
 /**
  * Interface defining operations related to creating, viewing, and canceling reservations.
+ * @author Zishan Hyder, L21
+ * @version November 10, 2025
  */
 
 public interface IReservation {

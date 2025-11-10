@@ -5,6 +5,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 /**
  * Interface for managing shows/events and seating arrangements.
+ * @author Zishan Hyder, L21
+ * @version November 10, 2025
  */
 public interface IEvents {
 

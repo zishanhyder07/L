@@ -4,6 +4,9 @@ import models.*;
 
 /**
  * Interface for computing prices and managing variable pricing schemes.
+ **
+ * @author Zishan Hyder, L21
+ * @version November 10, 2025
  */
 public interface IPricing {
 

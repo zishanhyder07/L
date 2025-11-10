@@ -3,6 +3,9 @@ package interfaces;
 import models.*;
 /**
  * Interface defining database persistence operations.
+ *
+ * @author Zishan Hyder, L21
+ * @version November 10 2025
  */
 public interface IDatabase {
 
