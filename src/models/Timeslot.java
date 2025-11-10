@@ -12,7 +12,7 @@ import java.util.UUID;
  *
  * Represents a scheduled date and time for an event with a seating chart.
  * 
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

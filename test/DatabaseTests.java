@@ -17,8 +17,11 @@ import java.util.*;
  * Covers seat, chart, reservation, event, timeslot, payment, pricing, and
  * persistence logic.
  *
- * @author Charles C
- * 
+ * @author Charles C (chin134)
+ *
+ * @lab L21
+ *
+ * @date Nov 10 2025
  */
 
 public class DatabaseTests {

@@ -9,7 +9,7 @@ import java.util.*;
  *
  * Represents a collection of seats in a 2D grid layout.
  * 
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

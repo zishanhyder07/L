@@ -10,7 +10,7 @@ import java.util.*;
  * PREMIUM).
  * Enables dynamic pricing lookups by seat category.
  *
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

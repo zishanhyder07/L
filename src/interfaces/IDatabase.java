@@ -1,13 +1,17 @@
 package interfaces;
 
 import models.*;
+import java.util.*;
+import java.io.IOException;
+
 /**
  * IDatabase Interface
  *
  * Defines the core database operations for the theater booking system.
- * Includes methods for saving/loading data, seat management, and event/timeslot/chart CRUD.
+ * Includes methods for saving/loading data, seat management, and
+ * event/timeslot/chart CRUD.
  *
- * @author Charles C
+ * @author Charles C (chin134), Srishti Shenoy (shenoy21)
  * 
  */
 
@@ -30,5 +34,11 @@ public interface IDatabase {
 
     // Add or update an event
     UUID upsertEvent(Event e);
-  
+
+    // Add or update a seating chart
+    UUID upsertSeatingChart(SeatingChart chart);
+
+    // Add or update a timeslot
+    UUID upsertTimeslot(Timeslot timeslot);
+
 }

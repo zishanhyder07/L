@@ -11,7 +11,7 @@ import java.util.UUID;
  *
  * Lets you set scheduled events over date ranges
  * 
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

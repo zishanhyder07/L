@@ -11,7 +11,7 @@ import java.util.UUID;
  *
  * Records a payment related to a reservation without external gateway details.
  * 
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

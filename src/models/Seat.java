@@ -8,7 +8,7 @@ import java.io.Serializable;
  *
  * Represents a single seat in a seating chart with category and status.
  * 
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

@@ -18,7 +18,7 @@ import java.util.*;
  * Data is stored in memory (ArrayLists) and saved to disk when needed,
  * so the data persists even when the program restarts.
  * 
- * @author Charles C
+ * @author Charles C, Srishti Shenoy (shenoy21)
  *
  */
 
@@ -34,7 +34,9 @@ public class Database implements IDatabase {
 
     //Constructor - sets up the database
     //dataFilePath: where to save/load our data ("database.dat")
-   
+    public Database(String dataFilePath) {
+        this.persistence = new FilePersistence(dataFilePath);
+    }
 
     //Save data to file
     public void save() throws IOException {

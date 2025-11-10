@@ -11,7 +11,7 @@ import java.util.UUID;
  * Defines a base price for a given seat category; dynamic rules can extend this
  * later.
  * 
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

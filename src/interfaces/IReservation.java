@@ -11,7 +11,7 @@ import java.time.*;
  * Represents a booking record with seats, pricing, and status tracking.
  * Provides defensive access to reservation details.
  *
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

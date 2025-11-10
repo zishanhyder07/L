@@ -6,7 +6,7 @@ package interfaces;
  * Interface defining seat information and operations for managing
  * individual seats in a seating chart.
  *
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

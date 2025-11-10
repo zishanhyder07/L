@@ -8,7 +8,7 @@ import java.util.*;
  *
  * Represents a show or performance event spanning a date range.
  *
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

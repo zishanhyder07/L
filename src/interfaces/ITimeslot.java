@@ -9,7 +9,7 @@ import java.util.*;
  * Represents a scheduled showing of an event with a specific date, time, and
  * seating chart.
  *
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *

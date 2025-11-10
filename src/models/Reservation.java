@@ -11,7 +11,7 @@ import java.util.*;
  *
  * Represents a booking made by a user for a timeslot and specific seats.
  * 
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *
