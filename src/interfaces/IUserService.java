@@ -13,12 +13,11 @@ public interface IUserService {
      *
      * @param username the desired username
      * @param password the chosen password (plain text, will be hashed server-side)
-     * @param email optional email address
      * @return a unique user ID or user object
      *
      */
 
-    User register(String username, String password, String email);
+    User register(String username, String password);
 
     /**
      * Attempts to log a user in with given credentials.
