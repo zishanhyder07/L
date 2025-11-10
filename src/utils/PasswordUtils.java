@@ -7,6 +7,8 @@ import java.util.Base64;
 /**
  * Utility class for hashing and verifying passwords securely.
  * Uses SHA-256 hashing and Base64 encoding.
+ * @author Sneha Manjunath (manjun12)
+ * @version 2025-11-08
  */
 public class PasswordUtils {
 
