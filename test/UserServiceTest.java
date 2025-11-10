@@ -1,4 +1,4 @@
- models.User;
+import models.User;
 import models.AuthToken;
 import org.junit.jupiter.api.Test;
 import services.UserService;
