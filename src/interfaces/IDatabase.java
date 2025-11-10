@@ -4,6 +4,9 @@ import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 import models.*;
+import java.util.*;
+import java.io.IOException;
+
 /**
  * IDatabase Interface
  *
@@ -11,7 +14,7 @@ import models.*;
  * Includes methods for saving/loading data, seat management, and
  * event/timeslot/chart CRUD.
  *
- * @author Charles C
+ * @author Charles C (chin134), Srishti Shenoy (shenoy21)
  *
  * @lab L21
  *
@@ -38,4 +41,9 @@ public interface IDatabase {
     //Add or update an event
     UUID upsertEvent(Event e);
 
+    // Add or update a seating chart
+    UUID upsertSeatingChart(SeatingChart chart);
+
+    // Add or update a timeslot
+    UUID upsertTimeslot(Timeslot timeslot);
 }

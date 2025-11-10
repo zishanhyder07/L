@@ -18,7 +18,7 @@ import java.util.*;
  * Data is stored in memory (ArrayLists) and saved to disk when needed,
  * so the data persists even when the program restarts.
  * 
- * @author Charles C
+ * @author Charles C, Srishti Shenoy (shenoy21)
  *
  * @lab L21
  *
@@ -38,26 +38,28 @@ public class Database implements IDatabase {
     //Constructor - sets up the database
     //dataFilePath: where to save/load our data ("database.dat")
     public Database(String dataFilePath) {
-        persistence = new FilePersistence(dataFilePath);
+        this.persistence = new FilePersistence(dataFilePath);
     }
 
     //Save data to file
     public void save() throws IOException {
-        DatabaseSave save = new DatabaseSave();
-        save.events = events;
-        save.timeslots = timeslots;
-        save.charts = charts;
-        save.reservations = reservations;
-        persistence.save(save);
+        persistence.events = events;
+        persistence.timeslots = timeslots;
+        persistence.charts = charts;
+        persistence.reservations = reservations;
+        persistence.save();
     }
 
     //Load data from file
     public void load() throws IOException, ClassNotFoundException {
-        DatabaseSave save = persistence.load();
-        events = save.events;
-        timeslots = save.timeslots;
-        charts = save.charts;
-        reservations = save.reservations;
+        FilePersistence loadedPersistence = FilePersistence.load(persistence.getFilePath());
+        
+        events = (ArrayList<Event>) loadedPersistence.getEvents();
+        timeslots = (ArrayList<Timeslot>) loadedPersistence.getTimeslots();
+        charts = (ArrayList<SeatingChart>) loadedPersistence.getCharts();
+        reservations = (ArrayList<Reservation>) loadedPersistence.getReservations();
+
+        persistence = loadedPersistence;
     }
 
     //Finds an Event by its ID

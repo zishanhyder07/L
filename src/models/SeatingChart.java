@@ -1,5 +1,6 @@
 package models;
 
+import interfaces.ISeatingChart;
 import java.io.Serializable;
 import java.util.*;
 
@@ -8,29 +9,29 @@ import java.util.*;
  *
  * Represents a collection of seats in a 2D grid layout.
  * 
- * @author Charles C
+ * @author Charles C (chin134)
  *
  * @lab L21
  *
  * @date Nov 10 2025
  */
 
-public class SeatingChart implements Serializable {
-    private UUID id; //Unique ID for this seating chart
-    private String layoutType; //Layout style (e.g., GRID, TABLES)
-    private Seat[][] seats; //2D array of seats (null = no seat/aisle)
-    private String name; //Display name
-    private int rows; //Number of rows
-    private int cols; //Number of columns per row
+public class SeatingChart implements Serializable, ISeatingChart {
+    private UUID id; // Unique ID for this seating chart
+    private String layoutType; // Layout style (e.g., GRID, TABLES)
+    private Seat[][] seats; // 2D array of seats (null = no seat/aisle)
+    private String name; // Display name
+    private int rows; // Number of rows
+    private int cols; // Number of columns per row
 
-    //Empty constructor
+    // Empty constructor
     public SeatingChart() {
         this.seats = new Seat[0][0];
         this.rows = 0;
         this.cols = 0;
     }
 
-    //Constructor that sets up a seating chart with given dimensions
+    // Constructor that sets up a seating chart with given dimensions
     public SeatingChart(UUID id, String layoutType, int rows, int cols, String name) {
         this.id = id;
         this.layoutType = layoutType;
@@ -65,7 +66,7 @@ public class SeatingChart implements Serializable {
         return chart;
     }
 
-    //Same thing as above but for balcony
+    // Same thing as above but for balcony
     public static SeatingChart createLoebPlayhouseBalcony() {
         SeatingChart chart = new SeatingChart(UUID.randomUUID(), "LOEB_PLAYHOUSE_BALCONY", 13, 43,
                 "Loeb Playhouse Balcony");
@@ -90,7 +91,7 @@ public class SeatingChart implements Serializable {
         return chart;
     }
 
-    //Helper method to get row configuration for Loeb Playhouse main floor
+    // Helper method to get row configuration for Loeb Playhouse main floor
     private static List<String> getLoebRowConfiguration(String row) {
         String[] rowLabels = { "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
                 "T", "U", "V", "W", "X", "Y", "Z" };
@@ -157,18 +158,18 @@ public class SeatingChart implements Serializable {
                         "116" } //Z
         };
 
-        //Find the matching row configuration
+        // Find the matching row configuration
         for (int i = 0; i < rowLabels.length; i++) {
             if (rowLabels[i].equals(row)) {
                 return Arrays.asList(rowConfigs[i]);
             }
         }
 
-        //Return empty array if row not found
+        // Return empty array if row not found
         return Arrays.asList(new String[0]);
     }
 
-    //Helper method to get row configuration for Loeb Playhouse balcony
+    // Helper method to get row configuration for Loeb Playhouse balcony
     private static List<String> getLoebBalconyRowConfiguration(String row) {
         String[] rowLabels = { "AA", "BB", "CC", "DD", "EE", "FF", "GG", "HH", "JJ", "KK", "LL", "MM", "NN" };
         String[][] rowConfigs = {
@@ -213,43 +214,43 @@ public class SeatingChart implements Serializable {
                         "102", "104", "106", "108", "110", "112", "114" } //NN
         };
 
-        //Find the matching row configuration
+        // Find the matching row configuration
         for (int i = 0; i < rowLabels.length; i++) {
             if (rowLabels[i].equals(row)) {
                 return Arrays.asList(rowConfigs[i]);
             }
         }
 
-        //Return empty array if row not found
+        // Return empty array if row not found
         return Arrays.asList(new String[0]);
     }
 
-    //Get chart ID
+    // Get chart ID
     public UUID getId() {
         return id;
     }
 
-    //Set chart ID
+    // Set chart ID
     public void setId(UUID id) {
         this.id = id;
     }
 
-    //Get layout type
+    // Get layout type
     public String getLayoutType() {
         return layoutType;
     }
 
-    //Set layout type
+    // Set layout type
     public void setLayoutType(String layoutType) {
         this.layoutType = layoutType;
     }
 
-    //Get the 2D seat array
+    // Get the 2D seat array
     public Seat[][] getSeats() {
         return seats;
     }
 
-    //Set the 2D seat array
+    // Set the 2D seat array
     public void setSeats(Seat[][] seats) {
         this.seats = seats;
         if (seats != null) {
@@ -258,34 +259,34 @@ public class SeatingChart implements Serializable {
         }
     }
 
-    //Get display name
+    // Get display name
     public String getName() {
         return name;
     }
 
-    //Set display name
+    // Set display name
     public void setName(String name) {
         this.name = name;
     }
 
-    //Get number of rows
+    // Get number of rows
     public int getRows() {
         return rows;
     }
 
-    //Get number of columns
+    // Get number of columns
     public int getCols() {
         return cols;
     }
 
-    //Add a seat at a specific position
+    // Add a seat at a specific position
     public void setSeat(int row, int col, Seat seat) {
         if (row >= 0 && row < rows && col >= 0 && col < cols) {
             seats[row][col] = seat;
         }
     }
 
-    //Get a seat at a specific position (returns null if no seat or out of bounds)
+    // Get a seat at a specific position (returns null if no seat or out of bounds)
     public Seat getSeat(int row, int col) {
         if (row >= 0 && row < rows && col >= 0 && col < cols) {
             return seats[row][col];
@@ -293,7 +294,7 @@ public class SeatingChart implements Serializable {
         return null;
     }
 
-    //Find a seat by its ID (like "A1")
+    // Find a seat by its ID (like "A1")
     public Seat findSeatById(String seatId) {
         if (seatId == null)
             return null;
@@ -308,7 +309,7 @@ public class SeatingChart implements Serializable {
         return null;
     }
 
-    //Grab only the seats that are currently available
+    // Grab only the seats that are currently available
     public List<Seat> getAvailableSeats() {
         List<Seat> list = new ArrayList<>();
         for (int r = 0; r < rows; r++) {
