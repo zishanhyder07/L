@@ -6,6 +6,8 @@ import java.util.UUID;
 /**
  * Represents a temporary authentication token issued after login.
  * Used to maintain session state for a user.
+ * @author Sneha Manjunath (manjun12)
+ * @version 2025-11-08
  */
 public class AuthToken {
 
