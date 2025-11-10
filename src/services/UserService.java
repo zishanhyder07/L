@@ -12,6 +12,8 @@ import java.util.*;
  * registration, login, and session token management.
  *
  * Acts as the authentication subsystem for the project.
+ * @author Sneha Manjunath (manjun12)
+ * @version 2025-11-08
  */
 public class UserService implements IUserService {
 
