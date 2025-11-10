@@ -1,71 +1,110 @@
+
 package database;
 
+import interfaces.IDatabaseSave;
 import interfaces.IFilePersistence;
 import java.io.*;
+import java.util.*;
+import models.*;
 
 /**
  * FilePersistence
  *
- * Handles saving and loading database saves to/from a file
- * 
- * @author Charles C
+ * Implements solutions to abstract methods described in IDatabaseSave
+ * interface and IFilePersistence interface, including getter methods for events,
+ * seating, and reservations, and allows saved Database to be stored on the disk
+ * in a retrievable text-file, in order to allow data to persist through reboots.
  *
+ * @author Srishti Shenoy (shenoy21), L21
+ *
+ * @version 10th November, 2025.
  */
 
-public class FilePersistence implements IFilePersistence {
+public class FilePersistence implements IDatabaseSave, IFilePersistence, Serializable {
 
-	private final String dataFilePath;
+    public ArrayList<Event> events = new ArrayList<>();
+    public ArrayList<Timeslot> timeslots = new ArrayList<>();
+    public ArrayList<SeatingChart> charts = new ArrayList<>();
+    public ArrayList<Reservation> reservations = new ArrayList<>();
+    private final String filePath;
 
-	//Sets up file persistence with a specific file path
-	public FilePersistence(String dataFilePath) {
-		this.dataFilePath = dataFilePath;
-	}
+    //getter/accessor method for Events
+    public List<Event> getEvents() {
+        return events;
+    }
 
-	//Grabs the file path we're using
-	public String getDataFilePath() {
-		return dataFilePath;
-	}
+    //getter/accessor method for Timeslots
+    public List<Timeslot> getTimeslots() {
+        return timeslots;
+    }
 
-	//Saves a save to file (uses a temp file for safety)
-	public synchronized void save(DatabaseSave save) throws IOException {
-		File file = new File(dataFilePath);
-		File parent = file.getParentFile();
-		if (parent != null && !parent.exists()) {
-			if (!parent.mkdirs()) {
-				throw new IOException("Failed to create directories for: " + parent.getAbsolutePath());
-			}
-		}
+    //getter/accessor method for the Seating chart of Loeb Playhouse.
+    public List<SeatingChart> getCharts() {
+        return charts;
+    }
 
-		File temp = new File(dataFilePath + ".tmp");
-		try (ObjectOutputStream out = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(temp)))) {
-			out.writeObject(save);
-			out.flush();
-		}
-		//Replace the old file with the new one atomically
-		if (!temp.renameTo(file)) {
-			//Fallback: delete and rename
-			if (file.exists() && !file.delete()) {
-				throw new IOException("Failed to replace existing data file: " + file.getAbsolutePath());
-			}
-			if (!temp.renameTo(file)) {
-				throw new IOException("Failed to move temp file into place: " + temp.getAbsolutePath());
-			}
-		}
-	}
+    //getter/accessor method for Reservations made
+    public List<Reservation> getReservations() {
+        return reservations;
+    }
 
-	//Loads a save from file (or returns empty if no file exists yet)
-	public synchronized DatabaseSave load() throws IOException, ClassNotFoundException {
-		File file = new File(dataFilePath);
-		if (!file.exists()) {
-			//No data yet; return empty save
-			return DatabaseSave.empty();
-		}
-		try (ObjectInputStream in = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))) {
-			Object obj = in.readObject();
-			if (!(obj instanceof DatabaseSave)) {
-				throw new IOException("Unexpected data format in " + dataFilePath);
-			}
-			return (DatabaseSave) obj;
-		}
-	}
-}
+    //creates an empty file/instance
+    public static FilePersistence empty() {
+        return new FilePersistence();
+    }
+
+    //constructor that initializises filepath
+    public FilePersistence(String filePath) {
+        this.filePath = filePath;
+    }
+
+    // Returns the file path (accessor)
+    public String getFilePath() {
+        return filePath;
+    }
+
+    // Save this object to file, thread safe, synchronized method
+    public synchronized void save() throws IOException {
+        File file = new File(filePath);
+        File parent = file.getParentFile();
+
+        if (parent != null && !parent.exists()) {
+            if (!parent.mkdirs()) {
+                throw new IOException("Directory could not be created for: " + parent.getAbsolutePath());
+            }
+        }
+
+        File temp = new File(filePath + ".tmp");
+        try (ObjectOutputStream out = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(temp)))) {
+            out.writeObject(this);
+            out.flush();
+        }
+
+        // Replace old file with new one, thread safe (done atomically)
+        if (!temp.renameTo(file)) {
+            if (file.exists() && !file.delete()) {
+                throw new IOException("Could not replace existing file: " + file.getAbsolutePath());
+            }
+            if (!temp.renameTo(file)) {
+                throw new IOException("Could not move the file to new location: " + temp.getAbsolutePath());
+            }
+        }
+    }
+
+    // Loads data from file, or returns empty if no file exists
+    public static synchronized FilePersistence load(String filePath) throws IOException, ClassNotFoundException {
+        File file = new File(filePath);
+        if (!file.exists()) {
+            return FilePersistence.empty(filePath);
+        }
+
+        try (ObjectInputStream in = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))) {
+            Object obj = in.readObject();
+            if (!(obj instanceof FilePersistence)) {
+                throw new IOException("Unexpected data format in " + filePath);
+            }
+            return (FilePersistence) obj;
+        }
+    }
+
+} //end class
