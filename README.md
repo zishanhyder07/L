@@ -13,19 +13,13 @@
 
 ## Project Overview
 
-This project implements a comprehensive theater booking system for Purdue's Loeb Playhouse. The system supports event management, seat reservation, dynamic pricing, user authentication, and persistence across application restarts.
+We decided to go with Option 2 in the Project Handout. Thus, this project implements a comprehensive theater booking system for Purdue's Loeb Playhouse. The system supports event management, seat reservation, pricing, user authentication, and persistence across application restarts among other features.
 
 ---
 
 ## Who submitted which part
 
 Phase 1: Charles C. submitted on Vocareum
-
----
-
-## How to Start
-
-Add later
 
 ---
 
@@ -36,7 +30,7 @@ Add later
 - Central in-memory store for `Event`, `Timeslot`, `SeatingChart`, and `Reservation` entities (ArrayList-based)
 - Booking (`bookSeats`), cancellation (`cancelReservation`), availability query (`getAvailableSeats`)
 - Administrative update/inserts for `Event`, `Timeslot`, and `SeatingChart`
-- Persistence integration via `FilePersistence` and `DatabaseSave` (`save`, `load`)
+- Persistence integration via `FilePersistence` (`save`, `load`)
 
 **Tested by:**
 - `testDatabaseBookSeats`, `testDatabaseCancelReservation`, `testDatabaseGetAvailableSeats`
@@ -44,23 +38,14 @@ Add later
 - Pricing: `testDatabasePricingStandard`, `testDatabasePricingPremium`, `testDatabasePricingMixed`
 
 **Relationships:**
-- Implements `interfaces.IDatabase`
-- Reads/writes `models.*` objects, delegates disk I/O to `database.FilePersistence` using `database.DatabaseSave` snapshots
-
-### database/DatabaseSave
-**Functionality:**
-- Serializable snapshot container for all data collections: events, timeslots, charts, reservations
-
-**Tested by:**
-- Indirectly through persistence tests (`testDatabasePersistence`, `testReservationPersistence`)
-
-**Relationships:**
-- Implements `interfaces.IDatabaseSave`
-- Written to/read from disk by `database.FilePersistence`
+- Implements `IDatabase` interface
+- Manages collections of `models.*` objects (Event, Timeslot, SeatingChart, Reservation, etc.)
+- Delegates file I/O to `FilePersistence`
+- Consults `PricingRule` objects for dynamic pricing logic
 
 ### database/FilePersistence
 **Functionality:**
-- Low-level disk I/O: serialize/deserialize `DatabaseSave` to a file
+- Low-level disk I/O: serialize/deserialize data to a file
 - Atomic write using a temporary file and rename
 
 **Tested by:**
@@ -210,37 +195,10 @@ Provides user lookup & validation methods
 **Relationships:**
 - Implemented by `database.Database` for loose coupling
 
-### interfaces/IDatabaseSave
-**Functionality:**
-- Accessors for saved state collections (events, timeslots, charts, reservations)
-
-**Relationships:**
-- Implemented by `database.DatabaseSave`
-
 ### interfaces/IFilePersistence
 **Functionality:**
-- Contract for saving/loading `DatabaseSave` snapshots to disk
+- Contract for saving/loading data snapshots to disk
 
 **Relationships:**
 - Implemented by `database.FilePersistence`
-
----
-
-## Key Features
-
-### Loeb Playhouse Implementation
-- **Main Floor:** 26 rows (A-Z, excluding I), authentic seat numbering with three sections
-- **Balcony:** 13 rows (AA-NN, excluding II), elevated seating configuration
-- **Seat Categories:** STANDARD ($10), PREMIUM ($15), BALCONY, ACCESSIBLE
-- **Total Capacity:** 800+ seats across both levels
-
-### Data Persistence
-- Automatic serialization to disk via `FilePersistence`
-- Atomic writes using temporary file strategy
-- Survives application restarts without data loss
-
-### Error Handling
-- Graceful failures: returns `null` or `false` instead of throwing exceptions
-- Prevents double-booking through availability checks
-- Maintains consistent state across operations
 

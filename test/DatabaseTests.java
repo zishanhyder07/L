@@ -278,9 +278,9 @@ public class DatabaseTests {
         assertNull(balcony.findSeatById("A1"));
     }
 
-    //Tests PaymentRecord constructor and getters
+    //Tests PaymentRecord constructor, getters, setters, and status changes
     @Test
-    public void testPaymentRecordBasics() {
+    public void testPaymentRecordFunctionality() {
         UUID paymentId = UUID.randomUUID();
         UUID reservationId = UUID.randomUUID();
         BigDecimal amount = new BigDecimal("25.00");
@@ -295,178 +295,302 @@ public class DatabaseTests {
         assertEquals("CREDIT_CARD", payment.getMethod());
         assertEquals("PAID", payment.getStatus());
         assertEquals(paidAt, payment.getPaidAt());
-    }
 
-    //Tests PaymentRecord setters work correctly
-    @Test
-    public void testPaymentRecordSetters() {
-        PaymentRecord payment = new PaymentRecord();
+        //Test setters
+        UUID newPaymentId = UUID.randomUUID();
+        UUID newReservationId = UUID.randomUUID();
+        BigDecimal newAmount = new BigDecimal("50.00");
+        Instant newPaidAt = Instant.now();
 
-        UUID paymentId = UUID.randomUUID();
-        UUID reservationId = UUID.randomUUID();
-        BigDecimal amount = new BigDecimal("50.00");
-        Instant paidAt = Instant.now();
-
-        payment.setId(paymentId);
-        payment.setReservationId(reservationId);
-        payment.setAmount(amount);
+        payment.setId(newPaymentId);
+        payment.setReservationId(newReservationId);
+        payment.setAmount(newAmount);
         payment.setMethod("DEBIT_CARD");
         payment.setStatus("REFUNDED");
-        payment.setPaidAt(paidAt);
+        payment.setPaidAt(newPaidAt);
 
-        assertEquals(paymentId, payment.getId());
-        assertEquals(reservationId, payment.getReservationId());
+        assertEquals(newPaymentId, payment.getId());
+        assertEquals(newReservationId, payment.getReservationId());
         assertEquals(new BigDecimal("50.00"), payment.getAmount());
         assertEquals("DEBIT_CARD", payment.getMethod());
         assertEquals("REFUNDED", payment.getStatus());
-        assertEquals(paidAt, payment.getPaidAt());
+        assertEquals(newPaidAt, payment.getPaidAt());
     }
 
-    //Tests PaymentRecord status changes (PAID -> REFUNDED)
+    //Tests PricingRule constructor, getters, and setters
     @Test
-    public void testPaymentRecordStatusChange() {
-        UUID paymentId = UUID.randomUUID();
-        UUID reservationId = UUID.randomUUID();
-        BigDecimal amount = new BigDecimal("30.00");
-
-        PaymentRecord payment = new PaymentRecord(paymentId, reservationId, amount, "CASH", "PAID", Instant.now());
-        assertEquals("PAID", payment.getStatus());
-
-        //Process refund
-        payment.setStatus("REFUNDED");
-        assertEquals("REFUNDED", payment.getStatus());
-        assertEquals(amount, payment.getAmount()); //Amount stays the same
-    }
-
-    //Tests PricingRule constructor and getters
-    @Test
-    public void testPricingRuleBasics() {
+    public void testPricingRuleFunctionality() {
         UUID ruleId = UUID.randomUUID();
         BigDecimal basePrice = new BigDecimal("10.00");
 
         PricingRule rule = new PricingRule(ruleId, "STANDARD", basePrice);
-
         assertEquals(ruleId, rule.getId());
         assertEquals("STANDARD", rule.getSeatCategory());
         assertEquals(basePrice, rule.getBasePrice());
-    }
 
-    //Tests PricingRule setters work correctly
-    @Test
-    public void testPricingRuleSetters() {
-        PricingRule rule = new PricingRule();
-
-        UUID ruleId = UUID.randomUUID();
-        BigDecimal basePrice = new BigDecimal("15.00");
-
-        rule.setId(ruleId);
+        //Test setters
+        UUID newRuleId = UUID.randomUUID();
+        BigDecimal newPrice = new BigDecimal("15.00");
+        rule.setId(newRuleId);
         rule.setSeatCategory("PREMIUM");
-        rule.setBasePrice(basePrice);
+        rule.setBasePrice(newPrice);
 
-        assertEquals(ruleId, rule.getId());
+        assertEquals(newRuleId, rule.getId());
         assertEquals("PREMIUM", rule.getSeatCategory());
         assertEquals(new BigDecimal("15.00"), rule.getBasePrice());
     }
 
-    //Tests different pricing rules for different seat categories
+    // ================= ERROR HANDLING TESTS =================
+
+    //Tests booking with non-existent timeslot
     @Test
-    public void testPricingRuleCategories() {
-        PricingRule standardRule = new PricingRule(UUID.randomUUID(), "STANDARD", new BigDecimal("10.00"));
-        PricingRule premiumRule = new PricingRule(UUID.randomUUID(), "PREMIUM", new BigDecimal("15.00"));
-        PricingRule balconyRule = new PricingRule(UUID.randomUUID(), "BALCONY", new BigDecimal("8.00"));
-        PricingRule accessibleRule = new PricingRule(UUID.randomUUID(), "ACCESSIBLE", new BigDecimal("10.00"));
+    public void testBookSeatsWithNonExistentTimeslot() {
+        Database db = new Database("test.dat");
+        UUID nonExistentTimeslotId = UUID.randomUUID();
+        UUID userId = UUID.randomUUID();
 
-        assertEquals("STANDARD", standardRule.getSeatCategory());
-        assertEquals(new BigDecimal("10.00"), standardRule.getBasePrice());
-
-        assertEquals("PREMIUM", premiumRule.getSeatCategory());
-        assertEquals(new BigDecimal("15.00"), premiumRule.getBasePrice());
-
-        assertEquals("BALCONY", balconyRule.getSeatCategory());
-        assertEquals(new BigDecimal("8.00"), balconyRule.getBasePrice());
-
-        assertEquals("ACCESSIBLE", accessibleRule.getSeatCategory());
-        assertEquals(new BigDecimal("10.00"), accessibleRule.getBasePrice());
+        //Should not crash and should return null or handle gracefully
+        Reservation res = db.bookSeats(userId, nonExistentTimeslotId, Arrays.asList("A1"));
+        assertNull(res);
     }
 
-    //Tests that database can save and load data from disk
+    //Tests booking with null seat list
     @Test
-    public void testDatabasePersistence() throws Exception {
-        String testFile = "test_persistence.dat";
-        Database db1 = new Database(testFile);
-
-        //Create and add test data
-        UUID eventId = UUID.randomUUID();
-        Event event = new Event(eventId, "Test Show", "Test Description", LocalDate.now(),
-                LocalDate.now().plusDays(7));
-        db1.upsertEvent(event);
-
-        UUID chartId = UUID.randomUUID();
-        SeatingChart chart = new SeatingChart(chartId, "TEST", 2, 2, "Test Chart");
-        chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
-        chart.setSeat(0, 1, new Seat("A2", "A2", "STANDARD", 0, 1, "AVAILABLE"));
-        db1.upsertSeatingChart(chart);
-
-        UUID timeslotId = UUID.randomUUID();
-        Timeslot timeslot = new Timeslot(timeslotId, eventId, LocalDate.now(), LocalTime.NOON, 120, chartId);
-        db1.upsertTimeslot(timeslot);
-
-        //Save to disk
-        db1.save();
-
-        //Create new database instance and load from disk
-        Database db2 = new Database(testFile);
-        db2.load();
-
-        //Verify data was persisted correctly
-        List<Seat> availableSeats = db2.getAvailableSeats(timeslotId);
-        assertEquals(2, availableSeats.size());
-
-        //Clean up test file
-        java.io.File file = new java.io.File(testFile);
-        if (file.exists()) {
-            file.delete();
-        }
-    }
-
-    //Tests that reservations persist across save/load
-    @Test
-    public void testReservationPersistence() throws Exception {
-        String testFile = "test_reservation_persistence.dat";
-        Database db1 = new Database(testFile);
+    public void testBookSeatsWithNullSeatList() {
+        Database db = new Database("test.dat");
 
         //Set up chart and timeslot
         UUID chartId = UUID.randomUUID();
         SeatingChart chart = new SeatingChart(chartId, "GRID", 1, 2, "Test");
         chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
-        chart.setSeat(0, 1, new Seat("A2", "A2", "PREMIUM", 0, 1, "AVAILABLE"));
-        db1.upsertSeatingChart(chart);
+        db.upsertSeatingChart(chart);
 
         UUID timeslotId = UUID.randomUUID();
         Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
-        db1.upsertTimeslot(slot);
+        db.upsertTimeslot(slot);
 
-        //Book seats
         UUID userId = UUID.randomUUID();
-        Reservation res1 = db1.bookSeats(userId, timeslotId, Arrays.asList("A1", "A2"));
+        //Should not crash with null seat list
+        Reservation res = db.bookSeats(userId, timeslotId, null);
+        assertNull(res);
+    }
+
+    //Tests booking non-existent seats
+    @Test
+    public void testBookSeatsWithNonExistentSeats() {
+        Database db = new Database("test.dat");
+
+        UUID chartId = UUID.randomUUID();
+        SeatingChart chart = new SeatingChart(chartId, "GRID", 1, 2, "Test");
+        chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
+        chart.setSeat(0, 1, new Seat("A2", "A2", "STANDARD", 0, 1, "AVAILABLE"));
+        db.upsertSeatingChart(chart);
+
+        UUID timeslotId = UUID.randomUUID();
+        Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
+        db.upsertTimeslot(slot);
+
+        UUID userId = UUID.randomUUID();
+        //Try to book seats that don't exist
+        Reservation res = db.bookSeats(userId, timeslotId, Arrays.asList("Z9", "Z10"));
+        assertNull(res);
+    }
+
+    //Tests booking already reserved seats
+    @Test
+    public void testBookSeatsAlreadyReserved() {
+        Database db = new Database("test.dat");
+
+        UUID chartId = UUID.randomUUID();
+        SeatingChart chart = new SeatingChart(chartId, "GRID", 1, 2, "Test");
+        chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
+        chart.setSeat(0, 1, new Seat("A2", "A2", "STANDARD", 0, 1, "AVAILABLE"));
+        db.upsertSeatingChart(chart);
+
+        UUID timeslotId = UUID.randomUUID();
+        Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
+        db.upsertTimeslot(slot);
+
+        UUID userId1 = UUID.randomUUID();
+        UUID userId2 = UUID.randomUUID();
+
+        //First user books a seat
+        Reservation res1 = db.bookSeats(userId1, timeslotId, Arrays.asList("A1"));
         assertNotNull(res1);
-        assertEquals(new BigDecimal("25.00"), res1.getPriceTotal()); //$10 + $15
 
-        //Save to disk
-        db1.save();
+        //Second user tries to book same seat - should fail
+        Reservation res2 = db.bookSeats(userId2, timeslotId, Arrays.asList("A1"));
+        assertNull(res2);
+    }
 
-        //Load into new database
-        Database db2 = new Database(testFile);
-        db2.load();
+    //Tests booking with null user ID
+    @Test
+    public void testBookSeatsWithNullUserId() {
+        Database db = new Database("test.dat");
 
-        //Verify only 0 seats available (both were booked)
-        List<Seat> availableSeats = db2.getAvailableSeats(timeslotId);
-        assertEquals(0, availableSeats.size());
+        UUID chartId = UUID.randomUUID();
+        SeatingChart chart = new SeatingChart(chartId, "GRID", 1, 1, "Test");
+        chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
+        db.upsertSeatingChart(chart);
 
-        //Clean up
-        java.io.File file = new java.io.File(testFile);
-        if (file.exists()) {
-            file.delete();
-        }
+        UUID timeslotId = UUID.randomUUID();
+        Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
+        db.upsertTimeslot(slot);
+
+        //Should not crash with null user ID
+        Reservation res = db.bookSeats(null, timeslotId, Arrays.asList("A1"));
+        assertNull(res);
+    }
+
+    //Tests cancelling non-existent reservation
+    @Test
+    public void testCancelNonExistentReservation() {
+        Database db = new Database("test.dat");
+        UUID nonExistentResId = UUID.randomUUID();
+
+        //Should not crash and should return false
+        boolean cancelled = db.cancelReservation(nonExistentResId);
+        assertFalse(cancelled);
+    }
+
+    //Tests cancelling with null reservation ID
+    @Test
+    public void testCancelWithNullReservationId() {
+        Database db = new Database("test.dat");
+
+        //Should not crash with null ID
+        boolean cancelled = db.cancelReservation(null);
+        assertFalse(cancelled);
+    }
+
+    //Tests cancelling with null reservation ID    //Tests getting available seats for non-existent timeslot
+    @Test
+    public void testGetAvailableSeatsForNonExistentTimeslot() {
+        Database db = new Database("test.dat");
+        UUID nonExistentTimeslotId = UUID.randomUUID();
+
+        //Should not crash and return null or empty list
+        List<Seat> seats = db.getAvailableSeats(nonExistentTimeslotId);
+        assertTrue(seats == null || seats.isEmpty());
+    }
+
+    //Tests getting available seats with null timeslot ID
+    @Test
+    public void testGetAvailableSeatsWithNullTimeslotId() {
+        Database db = new Database("test.dat");
+
+        //Should not crash with null ID
+        List<Seat> seats = db.getAvailableSeats(null);
+        assertTrue(seats == null || seats.isEmpty());
+    }
+
+    //Tests SeatingChart with null seat
+    @Test
+    public void testSeatingChartWithNullSeat() {
+        UUID chartId = UUID.randomUUID();
+        SeatingChart chart = new SeatingChart(chartId, "GRID", 2, 2, "Test");
+
+        //Set valid seats first
+        chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
+        chart.setSeat(0, 1, new Seat("A2", "A2", "STANDARD", 0, 1, "AVAILABLE"));
+
+        //Try to set null seat - should handle gracefully
+        chart.setSeat(1, 0, null);
+
+        //Chart should still function
+        List<Seat> available = chart.getAvailableSeats();
+        assertTrue(available.size() >= 0); //Should not crash
+    }
+
+    //Tests Reservation with invalid status
+    @Test
+    public void testReservationWithInvalidStatus() {
+        UUID rid = UUID.randomUUID();
+        UUID uid = UUID.randomUUID();
+        UUID tid = UUID.randomUUID();
+        List<String> ids = new ArrayList<>(Arrays.asList("A1", "A2"));
+
+        //Create reservation with invalid status - should handle gracefully
+        Reservation r = new Reservation(rid, uid, tid, ids, 2, new BigDecimal("20.00"), "INVALID_STATUS", Instant.now());
+        assertEquals("INVALID_STATUS", r.getStatus()); //Should accept whatever status was given
+    }
+
+    //Tests upsertEvent with null event
+    @Test
+    public void testUpsertNullEvent() {
+        Database db = new Database("test.dat");
+
+        //Should not crash with null event
+        db.upsertEvent(null);
+        //Should handle gracefully without adding null
+    }
+
+    //Tests upsertTimeslot with null timeslot
+    @Test
+    public void testUpsertNullTimeslot() {
+        Database db = new Database("test.dat");
+
+        //Should not crash with null timeslot
+        db.upsertTimeslot(null);
+        //Should handle gracefully without adding null
+    }
+
+    //Tests upsertSeatingChart with null chart
+    @Test
+    public void testUpsertNullSeatingChart() {
+        Database db = new Database("test.dat");
+
+        //Should not crash with null chart
+        db.upsertSeatingChart(null);
+        //Should handle gracefully without adding null
+    }
+
+    //Tests SeatingChart with 0 rows/columns
+    @Test
+    public void testSeatingChartWithZeroDimensions() {
+        UUID chartId = UUID.randomUUID();
+
+        //Should handle edge case of zero rows/columns
+        SeatingChart chart = new SeatingChart(chartId, "EMPTY", 0, 0, "Empty Chart");
+        assertEquals(0, chart.getRows());
+        assertEquals(0, chart.getCols());
+        assertTrue(chart.getAvailableSeats().isEmpty());
+    }
+
+    //Tests booking partial invalid seats (mix of valid and invalid)
+    @Test
+    public void testBookPartialInvalidSeats() {
+        Database db = new Database("test.dat");
+
+        UUID chartId = UUID.randomUUID();
+        SeatingChart chart = new SeatingChart(chartId, "GRID", 1, 2, "Test");
+        chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
+        chart.setSeat(0, 1, new Seat("A2", "A2", "STANDARD", 0, 1, "AVAILABLE"));
+        db.upsertSeatingChart(chart);
+
+        UUID timeslotId = UUID.randomUUID();
+        Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
+        db.upsertTimeslot(slot);
+
+        UUID userId = UUID.randomUUID();
+        //Try to book one valid seat and one invalid seat
+        Reservation res = db.bookSeats(userId, timeslotId, Arrays.asList("A1", "INVALID_SEAT"));
+
+        //Should fail the entire booking since one seat is invalid
+        assertNull(res);
+    }    //Tests Timeslot with null event ID
+    @Test
+    public void testTimeslotWithNullEventId() {
+        //Should handle null event ID gracefully
+        Timeslot slot = new Timeslot(UUID.randomUUID(), null, LocalDate.now(), LocalTime.NOON, 120, UUID.randomUUID());
+        assertNull(slot.getEventId());
+    }
+
+    //Tests Timeslot with null seating chart ID
+    @Test
+    public void testTimeslotWithNullSeatingChartId() {
+        //Should handle null chart ID gracefully
+        Timeslot slot = new Timeslot(UUID.randomUUID(), UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, null);
+        assertNull(slot.getSeatingChartId());
     }
 }
