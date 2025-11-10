@@ -10,23 +10,26 @@ import java.io.*;
  * 
  * @author Charles C
  *
+ * @lab L21
+ *
+ * @date Nov 10 2025
  */
 
 public class FilePersistence implements IFilePersistence {
 
 	private final String dataFilePath;
 
-	//Sets up file persistence with a specific file path
+	// Sets up file persistence with a specific file path
 	public FilePersistence(String dataFilePath) {
 		this.dataFilePath = dataFilePath;
 	}
 
-	//Grabs the file path we're using
+	// Grabs the file path we're using
 	public String getDataFilePath() {
 		return dataFilePath;
 	}
 
-	//Saves a save to file (uses a temp file for safety)
+	// Saves a save to file (uses a temp file for safety)
 	public synchronized void save(DatabaseSave save) throws IOException {
 		File file = new File(dataFilePath);
 		File parent = file.getParentFile();
@@ -41,9 +44,9 @@ public class FilePersistence implements IFilePersistence {
 			out.writeObject(save);
 			out.flush();
 		}
-		//Replace the old file with the new one atomically
+		// Replace the old file with the new one atomically
 		if (!temp.renameTo(file)) {
-			//Fallback: delete and rename
+			// Fallback: delete and rename
 			if (file.exists() && !file.delete()) {
 				throw new IOException("Failed to replace existing data file: " + file.getAbsolutePath());
 			}
@@ -53,11 +56,11 @@ public class FilePersistence implements IFilePersistence {
 		}
 	}
 
-	//Loads a save from file (or returns empty if no file exists yet)
+	// Loads a save from file (or returns empty if no file exists yet)
 	public synchronized DatabaseSave load() throws IOException, ClassNotFoundException {
 		File file = new File(dataFilePath);
 		if (!file.exists()) {
-			//No data yet; return empty save
+			// No data yet; return empty save
 			return DatabaseSave.empty();
 		}
 		try (ObjectInputStream in = new ObjectInputStream(new BufferedInputStream(new FileInputStream(file)))) {
