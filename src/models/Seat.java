@@ -38,12 +38,12 @@ public class Seat implements Serializable, ISeat {
         this.status = status;
     }
 
-    // Get seat ID
+    //Get seat ID
     public String getId() {
         return id;
     }
 
-    // Set seat ID
+    //Set seat ID
     public void setId(String id) {
         this.id = id;
     }

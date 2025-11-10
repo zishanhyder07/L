@@ -31,7 +31,7 @@ public class Timeslot implements Serializable, ITimeslot {
     public Timeslot() {
     }
 
-    // Constructor that sets everything up at once
+    //Constructor that sets everything up at once
     public Timeslot(UUID id, UUID eventId, LocalDate date, LocalTime startTime, int durationMinutes,
             UUID seatingChartId) {
         this.id = id;

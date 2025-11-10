@@ -25,7 +25,7 @@ public class Event implements Serializable, IEvent {
     private LocalDate startDate; // Start date
     private LocalDate endDate; // End date
 
-    // Empty constructor
+    //Empty constructor
     public Event() {
     }
 

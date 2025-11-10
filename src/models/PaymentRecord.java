@@ -26,7 +26,7 @@ public class PaymentRecord implements Serializable, IPaymentRecord {
     private String status; // Indicates PAID or REFUNDED
     private Instant paidAt; // When the payment was processed
 
-    // Empty constructor
+    //Empty constructor
     public PaymentRecord() {
     }
 

@@ -9,10 +9,13 @@ import java.io.IOException;
  * Abstracts file I/O operations for the database system.
  *
  * @author Charles C
- * 
+ *
+ * @lab L21
+ *
+ * @date Nov 10 2025
  */
 
- public interface IFilePersistence {
+public interface IFilePersistence {
 
     // Returns the file path being used for persistence
     String getFilePath();

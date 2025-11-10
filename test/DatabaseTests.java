@@ -1,7 +1,7 @@
 import database.Database;
 import models.*;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -26,25 +26,25 @@ import java.util.*;
 
 public class DatabaseTests {
 
-    // Makes sure Seat getters and setters work
+    //Makes sure Seat getters and setters work
     @Test
     public void testSeatBasics() {
         Seat seat = new Seat("A1", "A1", "PREMIUM", 0, 1, "AVAILABLE");
-        Assert.assertEquals("A1", seat.getId());
-        Assert.assertEquals("PREMIUM", seat.getCategory());
-        Assert.assertEquals("AVAILABLE", seat.getStatus());
+        assertEquals("A1", seat.getId());
+        assertEquals("PREMIUM", seat.getCategory());
+        assertEquals("AVAILABLE", seat.getStatus());
 
         seat.setStatus("RESERVED");
-        Assert.assertEquals("RESERVED", seat.getStatus());
+        assertEquals("RESERVED", seat.getStatus());
     }
 
-    // Makes sure SeatingChart counts available seats correctly
+    //Makes sure SeatingChart counts available seats correctly
     @Test
     public void testSeatingChartAvailability() {
         UUID chartId = UUID.randomUUID();
         SeatingChart chart = new SeatingChart(chartId, "GRID", 3, 4, "Test Chart");
 
-        // Add seats to the 2D array
+        //Add seats to the 2D array
         for (int r = 0; r < 3; r++) {
             char row = (char) ('A' + r);
             for (int c = 0; c < 4; c++) {
@@ -53,10 +53,10 @@ public class DatabaseTests {
             }
         }
 
-        Assert.assertEquals(12, chart.getAvailableSeats().size());
+        assertEquals(12, chart.getAvailableSeats().size());
     }
 
-    // Makes sure Reservation doesn't let people mess with its seat list
+    //Makes sure Reservation doesn't let people mess with its seat list
     @Test
     public void testReservationDefensiveCopies() {
         UUID rid = UUID.randomUUID();
@@ -65,38 +65,38 @@ public class DatabaseTests {
         List<String> ids = new ArrayList<>(Arrays.asList("A1", "A2"));
         Reservation r = new Reservation(rid, uid, tid, ids, 2, new BigDecimal("20.00"), "BOOKED", Instant.now());
 
-        // Try to mess with the original list - reservation shouldn't change
+        //Try to mess with the original list - reservation shouldn't change
         ids.add("A3");
-        Assert.assertEquals(2, r.getSeatIds().size());
+        assertEquals(2, r.getSeatIds().size());
 
-        // Try to mess with the returned list - reservation shouldn't change
+        //Try to mess with the returned list - reservation shouldn't change
         List<String> out1 = r.getSeatIds();
         out1.add("A4");
-        Assert.assertEquals(2, r.getSeatIds().size());
+        assertEquals(2, r.getSeatIds().size());
 
-        // Try to mess with a new list we're setting - reservation should copy it
+        //Try to mess with a new list we're setting - reservation should copy it
         List<String> ids2 = new ArrayList<>(Collections.singletonList("B1"));
         r.setSeatIds(ids2);
         ids2.add("B2");
-        Assert.assertEquals(1, r.getSeatIds().size());
+        assertEquals(1, r.getSeatIds().size());
     }
 
-    // Makes sure Events and Timeslots link up correctly
+    //Makes sure Events and Timeslots link up correctly
     @Test
     public void testEventTimeslotLink() {
         UUID eventId = UUID.randomUUID();
         Event e = new Event(eventId, "Show", "Desc", LocalDate.now(), LocalDate.now().plusDays(1));
         UUID chartId = UUID.randomUUID();
         Timeslot t = new Timeslot(UUID.randomUUID(), eventId, LocalDate.now(), LocalTime.NOON, 120, chartId);
-        Assert.assertEquals(e.getId(), t.getEventId());
+        assertEquals(e.getId(), t.getEventId());
     }
 
-    // Tests the bookSeats core function
+    //Tests the bookSeats core function
     @Test
     public void testDatabaseBookSeats() {
         Database db = new Database("test.dat");
 
-        // Set up a seating chart with 4 seats
+        //Set up a seating chart with 4 seats
         UUID chartId = UUID.randomUUID();
         SeatingChart chart = new SeatingChart(chartId, "GRID", 2, 2, "Test");
         chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
@@ -105,27 +105,27 @@ public class DatabaseTests {
         chart.setSeat(1, 1, new Seat("B2", "B2", "STANDARD", 1, 1, "AVAILABLE"));
         db.upsertSeatingChart(chart);
 
-        // Set up a timeslot that uses this chart
+        //Set up a timeslot that uses this chart
         UUID timeslotId = UUID.randomUUID();
         Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
         db.upsertTimeslot(slot);
 
-        // Book 2 seats
+        //Book 2 seats
         UUID userId = UUID.randomUUID();
         Reservation res = db.bookSeats(userId, timeslotId, Arrays.asList("A1", "A2"));
 
-        Assert.assertEquals(userId, res.getUserId());
-        Assert.assertEquals(timeslotId, res.getTimeslotId());
-        Assert.assertEquals(2, res.getSeatIds().size());
-        Assert.assertEquals("BOOKED", res.getStatus());
+        assertEquals(userId, res.getUserId());
+        assertEquals(timeslotId, res.getTimeslotId());
+        assertEquals(2, res.getSeatIds().size());
+        assertEquals("BOOKED", res.getStatus());
     }
 
-    // Tests the cancelReservation core function
+    //Tests the cancelReservation core function
     @Test
     public void testDatabaseCancelReservation() {
         Database db = new Database("test.dat");
 
-        // Set up chart and timeslot
+        //Set up chart and timeslot
         UUID chartId = UUID.randomUUID();
         SeatingChart chart = new SeatingChart(chartId, "GRID", 1, 2, "Test");
         chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
@@ -136,20 +136,20 @@ public class DatabaseTests {
         Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
         db.upsertTimeslot(slot);
 
-        // Book seats
+        //Book seats
         Reservation res = db.bookSeats(UUID.randomUUID(), timeslotId, Arrays.asList("A1", "A2"));
 
-        // Cancel it
+        //Cancel it
         boolean cancelled = db.cancelReservation(res.getId());
-        Assert.assertTrue(cancelled);
+        assertTrue(cancelled);
     }
 
-    // Tests the getAvailableSeats core function
+    //Tests the getAvailableSeats core function
     @Test
     public void testDatabaseGetAvailableSeats() {
         Database db = new Database("test.dat");
 
-        // Set up chart with 4 seats
+        //Set up chart with 4 seats
         UUID chartId = UUID.randomUUID();
         SeatingChart chart = new SeatingChart(chartId, "GRID", 2, 2, "Test");
         chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
@@ -162,19 +162,19 @@ public class DatabaseTests {
         Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
         db.upsertTimeslot(slot);
 
-        // Before booking: 4 available
+        //Before booking: 4 available
         List<Seat> beforeBooking = db.getAvailableSeats(timeslotId);
-        Assert.assertEquals(4, beforeBooking.size());
+        assertEquals(4, beforeBooking.size());
 
-        // Book 2 seats
+        //Book 2 seats
         db.bookSeats(UUID.randomUUID(), timeslotId, Arrays.asList("A1", "A2"));
 
-        // After booking: 2 available
+        //After booking: 2 available
         List<Seat> afterBooking = db.getAvailableSeats(timeslotId);
-        Assert.assertEquals(2, afterBooking.size());
+        assertEquals(2, afterBooking.size());
     }
 
-    // Tests pricing for STANDARD seats ($10)
+    //Tests pricing for STANDARD seats ($10)
     @Test
     public void testDatabasePricingStandard() {
         Database db = new Database("test.dat");
@@ -189,10 +189,10 @@ public class DatabaseTests {
         db.upsertTimeslot(slot);
 
         Reservation res = db.bookSeats(UUID.randomUUID(), timeslotId, Arrays.asList("A1"));
-        Assert.assertEquals(new BigDecimal("10.00"), res.getPriceTotal());
+        assertEquals(new BigDecimal("10.00"), res.getPriceTotal());
     }
 
-    // Tests pricing for PREMIUM seats ($15)
+    //Tests pricing for PREMIUM seats ($15)
     @Test
     public void testDatabasePricingPremium() {
         Database db = new Database("test.dat");
@@ -207,10 +207,10 @@ public class DatabaseTests {
         db.upsertTimeslot(slot);
 
         Reservation res = db.bookSeats(UUID.randomUUID(), timeslotId, Arrays.asList("A1"));
-        Assert.assertEquals(new BigDecimal("15.00"), res.getPriceTotal());
+        assertEquals(new BigDecimal("15.00"), res.getPriceTotal());
     }
 
-    // Tests pricing for mixed STANDARD and PREMIUM seats
+    //Tests pricing for mixed STANDARD and PREMIUM seats
     @Test
     public void testDatabasePricingMixed() {
         Database db = new Database("test.dat");
@@ -226,59 +226,59 @@ public class DatabaseTests {
         Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
         db.upsertTimeslot(slot);
 
-        // Book: 2 standard ($10 each) + 1 premium ($15) = $35
+        //Book: 2 standard ($10 each) + 1 premium ($15) = $35
         Reservation res = db.bookSeats(UUID.randomUUID(), timeslotId, Arrays.asList("A1", "A2", "A3"));
-        Assert.assertEquals(new BigDecimal("35.00"), res.getPriceTotal());
+        assertEquals(new BigDecimal("35.00"), res.getPriceTotal());
     }
 
-    // Tests that the Loeb Playhouse balcony seating chart is created correctly
+    //Tests that the Loeb Playhouse balcony seating chart is created correctly
     @Test
     public void testLoebPlayhouseBalconyCreation() {
         SeatingChart balcony = SeatingChart.createLoebPlayhouseBalcony();
 
-        // Check basic properties
-        Assert.assertEquals("LOEB_PLAYHOUSE_BALCONY", balcony.getLayoutType());
-        Assert.assertEquals("Loeb Playhouse Balcony", balcony.getName());
-        Assert.assertEquals(13, balcony.getRows()); // AA through NN (13 rows)
+        //Check basic properties
+        assertEquals("LOEB_PLAYHOUSE_BALCONY", balcony.getLayoutType());
+        assertEquals("Loeb Playhouse Balcony", balcony.getName());
+        assertEquals(13, balcony.getRows()); //AA through NN (13 rows)
 
-        // Verify balcony has seats
-        Assert.assertTrue(balcony.getAvailableSeats().size() > 0);
+        //Verify balcony has seats
+        assertTrue(balcony.getAvailableSeats().size() > 0);
 
-        // Check that a specific balcony seat exists and has correct category
+        //Check that a specific balcony seat exists and has correct category
         Seat balconySeat = balcony.findSeatById("AA1");
-        Assert.assertNotNull(balconySeat);
-        Assert.assertEquals("BALCONY", balconySeat.getCategory());
-        Assert.assertEquals("AVAILABLE", balconySeat.getStatus());
+        assertNotNull(balconySeat);
+        assertEquals("BALCONY", balconySeat.getCategory());
+        assertEquals("AVAILABLE", balconySeat.getStatus());
     }
 
-    // Tests that main floor and balcony charts are independent
+    //Tests that main floor and balcony charts are independent
     @Test
     public void testMainFloorAndBalconyIndependent() {
         SeatingChart mainFloor = SeatingChart.createLoebPlayhouse();
         SeatingChart balcony = SeatingChart.createLoebPlayhouseBalcony();
 
-        // They should have different IDs
-        Assert.assertNotEquals(mainFloor.getId(), balcony.getId());
+        //They should have different IDs
+        assertNotEquals(mainFloor.getId(), balcony.getId());
 
-        // They should have different layout types
-        Assert.assertEquals("LOEB_PLAYHOUSE", mainFloor.getLayoutType());
-        Assert.assertEquals("LOEB_PLAYHOUSE_BALCONY", balcony.getLayoutType());
+        //They should have different layout types
+        assertEquals("LOEB_PLAYHOUSE", mainFloor.getLayoutType());
+        assertEquals("LOEB_PLAYHOUSE_BALCONY", balcony.getLayoutType());
 
-        // Main floor should have seat A1 (STANDARD), balcony should have AA1 (BALCONY)
+        //Main floor should have seat A1 (STANDARD), balcony should have AA1 (BALCONY)
         Seat mainSeat = mainFloor.findSeatById("A1");
         Seat balconySeat = balcony.findSeatById("AA1");
 
-        Assert.assertNotNull(mainSeat);
-        Assert.assertNotNull(balconySeat);
-        Assert.assertEquals("STANDARD", mainSeat.getCategory());
-        Assert.assertEquals("BALCONY", balconySeat.getCategory());
+        assertNotNull(mainSeat);
+        assertNotNull(balconySeat);
+        assertEquals("STANDARD", mainSeat.getCategory());
+        assertEquals("BALCONY", balconySeat.getCategory());
 
-        // Main floor shouldn't have AA1, balcony shouldn't have A1
-        Assert.assertNull(mainFloor.findSeatById("AA1"));
-        Assert.assertNull(balcony.findSeatById("A1"));
+        //Main floor shouldn't have AA1, balcony shouldn't have A1
+        assertNull(mainFloor.findSeatById("AA1"));
+        assertNull(balcony.findSeatById("A1"));
     }
 
-    // Tests PaymentRecord constructor and getters
+    //Tests PaymentRecord constructor and getters
     @Test
     public void testPaymentRecordBasics() {
         UUID paymentId = UUID.randomUUID();
@@ -289,15 +289,15 @@ public class DatabaseTests {
         PaymentRecord payment = new PaymentRecord(paymentId, reservationId, amount, "CREDIT_CARD", "PAID",
                 paidAt);
 
-        Assert.assertEquals(paymentId, payment.getId());
-        Assert.assertEquals(reservationId, payment.getReservationId());
-        Assert.assertEquals(amount, payment.getAmount());
-        Assert.assertEquals("CREDIT_CARD", payment.getMethod());
-        Assert.assertEquals("PAID", payment.getStatus());
-        Assert.assertEquals(paidAt, payment.getPaidAt());
+        assertEquals(paymentId, payment.getId());
+        assertEquals(reservationId, payment.getReservationId());
+        assertEquals(amount, payment.getAmount());
+        assertEquals("CREDIT_CARD", payment.getMethod());
+        assertEquals("PAID", payment.getStatus());
+        assertEquals(paidAt, payment.getPaidAt());
     }
 
-    // Tests PaymentRecord setters work correctly
+    //Tests PaymentRecord setters work correctly
     @Test
     public void testPaymentRecordSetters() {
         PaymentRecord payment = new PaymentRecord();
@@ -314,15 +314,15 @@ public class DatabaseTests {
         payment.setStatus("REFUNDED");
         payment.setPaidAt(paidAt);
 
-        Assert.assertEquals(paymentId, payment.getId());
-        Assert.assertEquals(reservationId, payment.getReservationId());
-        Assert.assertEquals(new BigDecimal("50.00"), payment.getAmount());
-        Assert.assertEquals("DEBIT_CARD", payment.getMethod());
-        Assert.assertEquals("REFUNDED", payment.getStatus());
-        Assert.assertEquals(paidAt, payment.getPaidAt());
+        assertEquals(paymentId, payment.getId());
+        assertEquals(reservationId, payment.getReservationId());
+        assertEquals(new BigDecimal("50.00"), payment.getAmount());
+        assertEquals("DEBIT_CARD", payment.getMethod());
+        assertEquals("REFUNDED", payment.getStatus());
+        assertEquals(paidAt, payment.getPaidAt());
     }
 
-    // Tests PaymentRecord status changes (PAID -> REFUNDED)
+    //Tests PaymentRecord status changes (PAID -> REFUNDED)
     @Test
     public void testPaymentRecordStatusChange() {
         UUID paymentId = UUID.randomUUID();
@@ -330,15 +330,15 @@ public class DatabaseTests {
         BigDecimal amount = new BigDecimal("30.00");
 
         PaymentRecord payment = new PaymentRecord(paymentId, reservationId, amount, "CASH", "PAID", Instant.now());
-        Assert.assertEquals("PAID", payment.getStatus());
+        assertEquals("PAID", payment.getStatus());
 
-        // Process refund
+        //Process refund
         payment.setStatus("REFUNDED");
-        Assert.assertEquals("REFUNDED", payment.getStatus());
-        Assert.assertEquals(amount, payment.getAmount()); // Amount stays the same
+        assertEquals("REFUNDED", payment.getStatus());
+        assertEquals(amount, payment.getAmount()); //Amount stays the same
     }
 
-    // Tests PricingRule constructor and getters
+    //Tests PricingRule constructor and getters
     @Test
     public void testPricingRuleBasics() {
         UUID ruleId = UUID.randomUUID();
@@ -346,12 +346,12 @@ public class DatabaseTests {
 
         PricingRule rule = new PricingRule(ruleId, "STANDARD", basePrice);
 
-        Assert.assertEquals(ruleId, rule.getId());
-        Assert.assertEquals("STANDARD", rule.getSeatCategory());
-        Assert.assertEquals(basePrice, rule.getBasePrice());
+        assertEquals(ruleId, rule.getId());
+        assertEquals("STANDARD", rule.getSeatCategory());
+        assertEquals(basePrice, rule.getBasePrice());
     }
 
-    // Tests PricingRule setters work correctly
+    //Tests PricingRule setters work correctly
     @Test
     public void testPricingRuleSetters() {
         PricingRule rule = new PricingRule();
@@ -363,12 +363,12 @@ public class DatabaseTests {
         rule.setSeatCategory("PREMIUM");
         rule.setBasePrice(basePrice);
 
-        Assert.assertEquals(ruleId, rule.getId());
-        Assert.assertEquals("PREMIUM", rule.getSeatCategory());
-        Assert.assertEquals(new BigDecimal("15.00"), rule.getBasePrice());
+        assertEquals(ruleId, rule.getId());
+        assertEquals("PREMIUM", rule.getSeatCategory());
+        assertEquals(new BigDecimal("15.00"), rule.getBasePrice());
     }
 
-    // Tests different pricing rules for different seat categories
+    //Tests different pricing rules for different seat categories
     @Test
     public void testPricingRuleCategories() {
         PricingRule standardRule = new PricingRule(UUID.randomUUID(), "STANDARD", new BigDecimal("10.00"));
@@ -376,26 +376,26 @@ public class DatabaseTests {
         PricingRule balconyRule = new PricingRule(UUID.randomUUID(), "BALCONY", new BigDecimal("8.00"));
         PricingRule accessibleRule = new PricingRule(UUID.randomUUID(), "ACCESSIBLE", new BigDecimal("10.00"));
 
-        Assert.assertEquals("STANDARD", standardRule.getSeatCategory());
-        Assert.assertEquals(new BigDecimal("10.00"), standardRule.getBasePrice());
+        assertEquals("STANDARD", standardRule.getSeatCategory());
+        assertEquals(new BigDecimal("10.00"), standardRule.getBasePrice());
 
-        Assert.assertEquals("PREMIUM", premiumRule.getSeatCategory());
-        Assert.assertEquals(new BigDecimal("15.00"), premiumRule.getBasePrice());
+        assertEquals("PREMIUM", premiumRule.getSeatCategory());
+        assertEquals(new BigDecimal("15.00"), premiumRule.getBasePrice());
 
-        Assert.assertEquals("BALCONY", balconyRule.getSeatCategory());
-        Assert.assertEquals(new BigDecimal("8.00"), balconyRule.getBasePrice());
+        assertEquals("BALCONY", balconyRule.getSeatCategory());
+        assertEquals(new BigDecimal("8.00"), balconyRule.getBasePrice());
 
-        Assert.assertEquals("ACCESSIBLE", accessibleRule.getSeatCategory());
-        Assert.assertEquals(new BigDecimal("10.00"), accessibleRule.getBasePrice());
+        assertEquals("ACCESSIBLE", accessibleRule.getSeatCategory());
+        assertEquals(new BigDecimal("10.00"), accessibleRule.getBasePrice());
     }
 
-    // Tests that database can save and load data from disk
+    //Tests that database can save and load data from disk
     @Test
     public void testDatabasePersistence() throws Exception {
         String testFile = "test_persistence.dat";
         Database db1 = new Database(testFile);
 
-        // Create and add test data
+        //Create and add test data
         UUID eventId = UUID.randomUUID();
         Event event = new Event(eventId, "Test Show", "Test Description", LocalDate.now(),
                 LocalDate.now().plusDays(7));
@@ -411,31 +411,31 @@ public class DatabaseTests {
         Timeslot timeslot = new Timeslot(timeslotId, eventId, LocalDate.now(), LocalTime.NOON, 120, chartId);
         db1.upsertTimeslot(timeslot);
 
-        // Save to disk
+        //Save to disk
         db1.save();
 
-        // Create new database instance and load from disk
+        //Create new database instance and load from disk
         Database db2 = new Database(testFile);
         db2.load();
 
-        // Verify data was persisted correctly
+        //Verify data was persisted correctly
         List<Seat> availableSeats = db2.getAvailableSeats(timeslotId);
-        Assert.assertEquals(2, availableSeats.size());
+        assertEquals(2, availableSeats.size());
 
-        // Clean up test file
+        //Clean up test file
         java.io.File file = new java.io.File(testFile);
         if (file.exists()) {
             file.delete();
         }
     }
 
-    // Tests that reservations persist across save/load
+    //Tests that reservations persist across save/load
     @Test
     public void testReservationPersistence() throws Exception {
         String testFile = "test_reservation_persistence.dat";
         Database db1 = new Database(testFile);
 
-        // Set up chart and timeslot
+        //Set up chart and timeslot
         UUID chartId = UUID.randomUUID();
         SeatingChart chart = new SeatingChart(chartId, "GRID", 1, 2, "Test");
         chart.setSeat(0, 0, new Seat("A1", "A1", "STANDARD", 0, 0, "AVAILABLE"));
@@ -446,24 +446,24 @@ public class DatabaseTests {
         Timeslot slot = new Timeslot(timeslotId, UUID.randomUUID(), LocalDate.now(), LocalTime.NOON, 120, chartId);
         db1.upsertTimeslot(slot);
 
-        // Book seats
+        //Book seats
         UUID userId = UUID.randomUUID();
         Reservation res1 = db1.bookSeats(userId, timeslotId, Arrays.asList("A1", "A2"));
-        Assert.assertNotNull(res1);
-        Assert.assertEquals(new BigDecimal("25.00"), res1.getPriceTotal()); // $10 + $15
+        assertNotNull(res1);
+        assertEquals(new BigDecimal("25.00"), res1.getPriceTotal()); //$10 + $15
 
-        // Save to disk
+        //Save to disk
         db1.save();
 
-        // Load into new database
+        //Load into new database
         Database db2 = new Database(testFile);
         db2.load();
 
-        // Verify only 0 seats available (both were booked)
+        //Verify only 0 seats available (both were booked)
         List<Seat> availableSeats = db2.getAvailableSeats(timeslotId);
-        Assert.assertEquals(0, availableSeats.size());
+        assertEquals(0, availableSeats.size());
 
-        // Clean up
+        //Clean up
         java.io.File file = new java.io.File(testFile);
         if (file.exists()) {
             file.delete();

@@ -20,15 +20,18 @@ import java.util.*;
  * 
  * @author Charles C, Srishti Shenoy (shenoy21)
  *
+ * @lab L21
+ *
+ * @date Nov 10 2025
  */
 
 public class Database implements IDatabase {
-    
-    private ArrayList<Event> events = new ArrayList<>(); // All shows/performances
-    private ArrayList<Timeslot> timeslots = new ArrayList<>(); // All date/times for showings
-    private ArrayList<SeatingChart> charts = new ArrayList<>(); // All theater layouts
-    private ArrayList<Reservation> reservations = new ArrayList<>(); // All customer bookings
-    
+
+    private ArrayList<Event> events = new ArrayList<>(); //All shows/performances
+    private ArrayList<Timeslot> timeslots = new ArrayList<>(); //All date/times for showings
+    private ArrayList<SeatingChart> charts = new ArrayList<>(); //All theater layouts
+    private ArrayList<Reservation> reservations = new ArrayList<>(); //All customer bookings
+
     //This handles saving/loading data from a file on disk
     private FilePersistence persistence;
 
@@ -63,53 +66,57 @@ public class Database implements IDatabase {
     //Returns null if not found
     private Event findEventById(UUID id) {
         for (Event e : events) {
-            if (e.getId().equals(id)) return e;
+            if (e.getId().equals(id))
+                return e;
         }
         return null;
     }
-    
+
     //Finds a Timeslot by its ID
     //Returns null if not found
     private Timeslot findTimeslotById(UUID id) {
         for (Timeslot t : timeslots) {
-            if (t.getId().equals(id)) return t;
+            if (t.getId().equals(id))
+                return t;
         }
         return null;
     }
-    
+
     //Finds a SeatingChart by its ID
     //Returns null if not found
     private SeatingChart findChartById(UUID id) {
         for (SeatingChart c : charts) {
-            if (c.getId().equals(id)) return c;
+            if (c.getId().equals(id))
+                return c;
         }
         return null;
     }
-    
+
     //Finds a Reservation by its ID
     //Returns null if not found
     private Reservation findReservationById(UUID id) {
         for (Reservation r : reservations) {
-            if (r.getId().equals(id)) return r;
+            if (r.getId().equals(id))
+                return r;
         }
         return null;
     }
-    
+
     //getAvailableSeats() - Returns all the seats that can be booked for a specific timeslot
     //Takes a timeslot ID (like a specific Friday 7pm showing)
     //Returns a list of all Seat objects that have status "AVAILABLE"
     public List<Seat> getAvailableSeats(UUID timeslotId) {
         Timeslot timeslot = findTimeslotById(timeslotId);
         if (timeslot == null) {
-            return new ArrayList<>(); // Return empty list if timeslot not found
+            return new ArrayList<>(); //Return empty list if timeslot not found
         }
         SeatingChart chart = findChartById(timeslot.getSeatingChartId());
         if (chart == null) {
-            return new ArrayList<>(); // Return empty list if chart not found
+            return new ArrayList<>(); //Return empty list if chart not found
         }
         return chart.getAvailableSeats();
     }
-    
+
     //bookSeats() - Creates a reservation for a customer
     //What happens:
     //1. Check that the timeslot exists
@@ -117,30 +124,31 @@ public class Database implements IDatabase {
     //3. Make sure all the requested seats are actually available
     //4. Mark those seats as "RESERVED" so nobody else can book them
     //5. Create a Reservation object with all the booking details
-    //6. Calculate price (standard=$10, premium=$15)
+    //6. Calculate price (for now i set it to standard=$10, premium=$15)
     //7. Save the reservation to our list
-    //8. Return the reservation 
-    //Returns null if something went wrong (missing timeslot, unavailable seat, etc.)
+    //8. Return the reservation
+    //Returns null if something went wrong (missing timeslot, unavailable seat,
+    //etc.)
     public Reservation bookSeats(UUID userId, UUID timeslotId, List<String> seatIds) {
         if (userId == null || timeslotId == null || seatIds == null) {
-            return null; // Return null if any parameter is null
+            return null; //Return null if any parameter is null
         }
 
         Timeslot timeslot = findTimeslotById(timeslotId);
         if (timeslot == null) {
-            return null; // Return null if timeslot not found
+            return null; //Return null if timeslot not found
         }
 
         SeatingChart chart = findChartById(timeslot.getSeatingChartId());
         if (chart == null) {
-            return null; // Return null if chart not found
+            return null; //Return null if chart not found
         }
 
         //Check if seats are available - don't book if ANY seat is taken
         for (String seatId : seatIds) {
             Seat seat = chart.findSeatById(seatId);
             if (seat == null || !"AVAILABLE".equals(seat.getStatus())) {
-                return null; // Return null if any seat is not available
+                return null; //Return null if any seat is not available
             }
         }
 
@@ -157,31 +165,29 @@ public class Database implements IDatabase {
         reservation.setTimeslotId(timeslotId);
         reservation.setSeatIds(seatIds);
         reservation.setStatus("BOOKED");
-        
+
         //Calculate price: Standard seats are $10, Premium seats are $15
         BigDecimal total = BigDecimal.ZERO;
         for (String seatId : seatIds) {
             Seat seat = chart.findSeatById(seatId);
-            BigDecimal price = "PREMIUM".equals(seat.getCategory()) ? 
-                             new BigDecimal("15.00") : new BigDecimal("10.00");
+            BigDecimal price = "PREMIUM".equals(seat.getCategory()) ? new BigDecimal("15.00") : new BigDecimal("10.00");
             total = total.add(price);
         }
-        
+
         reservation.setPartySize(seatIds.size());
         reservation.setPriceTotal(total);
-        
+
         reservations.add(reservation);
         return reservation;
     }
 
     //cancelReservation() - Cancels an existing reservation
     //What happens:
-    //  1. Find the reservation in our list
-    //  2. Find the seating chart for that reservation
-    //  3. Change all the reserved seats back to "AVAILABLE"
-    //  4. Mark the reservation status as "CANCELLED"
-    //  5. Return true if successful, false if reservation not found
-    //
+    //1. Find the reservation in our list
+    //2. Find the seating chart for that reservation
+    //3. Change all the reserved seats back to "AVAILABLE"
+    //4. Mark the reservation status as "CANCELLED"
+    //5. Return true if successful, false if reservation not found
     //This lets the seats be booked again by someone else
     public boolean cancelReservation(UUID reservationId) {
         if (reservationId == null) {
@@ -215,15 +221,14 @@ public class Database implements IDatabase {
         reservation.setStatus("CANCELLED");
         return true;
     }
-    
+
     //upsertEvent() - Adds a new event or updates an existing one
     //"upsert" = update if exists, insert if doesn't
     //What happens:
-    //  1. If the event doesn't have an ID yet, give it one
-    //  2. Remove the old version if we already have it (to avoid duplicates)
-    //  3. Add the new version to our list
-    //  4. Return the event ID (so the caller knows it was saved)
-    //
+    //1. If the event doesn't have an ID yet, give it one
+    //2. Remove the old version if we already have it (to avoid duplicates)
+    //3. Add the new version to our list
+    //4. Return the event ID (so the caller knows it was saved)
     //Returns the event ID, or null if event parameter is null
     public UUID upsertEvent(Event event) {
         if (event == null) {

@@ -23,7 +23,7 @@ public class PricingRule implements Serializable, IPricingRule {
     private String seatCategory; // Category name the rule applies to
     private BigDecimal basePrice; // Base price applied to the category
 
-    // Empty constructor
+    //Empty constructor
     public PricingRule() {
     }
 
