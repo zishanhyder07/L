@@ -1,7 +1,6 @@
 
 package database;
 
-import interfaces.IDatabaseSave;
 import interfaces.IFilePersistence;
 import java.io.*;
 import java.util.*;
@@ -20,7 +19,7 @@ import models.*;
  * @version 10th November, 2025.
  */
 
-public class FilePersistence implements IDatabaseSave, IFilePersistence, Serializable {
+public class FilePersistence implements IFilePersistence, Serializable {
 
     public ArrayList<Event> events = new ArrayList<>();
     public ArrayList<Timeslot> timeslots = new ArrayList<>();
@@ -50,7 +49,12 @@ public class FilePersistence implements IDatabaseSave, IFilePersistence, Seriali
 
     //creates an empty file/instance
     public static FilePersistence empty() {
-        return new FilePersistence();
+        return new FilePersistence("database.dat");
+    }
+
+    //creates an empty file/instance with specified path
+    public static FilePersistence empty(String filePath) {
+        return new FilePersistence(filePath);
     }
 
     //constructor that initializises filepath

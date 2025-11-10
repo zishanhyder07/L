@@ -1,7 +1,5 @@
-
 package interfaces;
 
-import database.DatabaseSave;
 import java.io.IOException;
 
 /**
@@ -11,17 +9,17 @@ import java.io.IOException;
  * Abstracts file I/O operations for the database system.
  *
  * @author Charles C
- * 
+ *
+ * @lab L21
+ *
+ * @date Nov 10 2025
  */
 
- public interface IFilePersistence {
+public interface IFilePersistence {
 
     // Returns the file path being used for persistence
-    String getDataFilePath();
+    String getFilePath();
 
-    // Saves a database save-file bundle to disk
-    void save(DatabaseSave snapshot) throws IOException;
-
-    // Loads a database save-file bundle from disk
-    DatabaseSave load() throws IOException, ClassNotFoundException;
+    // Saves the persistence object to disk
+    void save() throws IOException;
 }

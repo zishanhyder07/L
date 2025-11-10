@@ -1,27 +1,54 @@
 package interfaces;
 
 import models.*;
-import java.util.List;
+import java.math.*;
+import java.util.*;
+import java.time.*;
 
 /**
- * Interface defining operations related to creating, viewing, and canceling reservations.
+ * IReservation Interface
+ *
+ * Represents a booking record with seats, pricing, and status tracking.
+ * Provides defensive access to reservation details.
+ *
+ * @author Charles C (chin134)
+ *
+ * @lab L21
+ *
+ * @date Nov 10 2025
  */
 
 public interface IReservation {
 
-    /**
-     * Books one or more seats for a show.
-     */
-    Reservation makeReservation(int userId, int showId, List<SeatIdentifier> seats) throws ReservationException;
+    UUID getId();
 
-    /**
-     * Cancels an active reservation.
-     */
-    boolean cancelReservation(int reservationId, int userId) throws AuthorizationException;
+    void setId(UUID id);
 
-    /**
-     * Lists all reservations made by a specific user.
-     */
-    List<Reservation> listReservationsForUser(int userId);
+    UUID getUserId();
 
+    void setUserId(UUID userId);
+
+    UUID getTimeslotId();
+
+    void setTimeslotId(UUID timeslotId);
+
+    List<String> getSeatIds();
+
+    void setSeatIds(List<String> seatIds);
+
+    int getPartySize();
+
+    void setPartySize(int partySize);
+
+    BigDecimal getPriceTotal();
+
+    void setPriceTotal(BigDecimal priceTotal);
+
+    String getStatus();
+
+    void setStatus(String status);
+
+    Instant getCreatedAt();
+
+    void setCreatedAt(Instant createdAt);
 }

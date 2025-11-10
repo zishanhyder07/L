@@ -29,7 +29,7 @@ public interface IUserService {
      * @throws AuthenticationException if the credentials are invalid
      */
 
-    AuthToken login (String username, String password); throws AuthenticationException;
+    AuthToken login (String username, String password) throws AuthenticationException;
 
     /**
      * Deletes a user account permanently.
