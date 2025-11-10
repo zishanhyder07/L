@@ -7,6 +7,8 @@ import java.util.UUID;
  * Represents a user in the system.
  * Stores a unique ID, username, and hashed password.
  * Serializable to allow persistence to disk.
+ * @author Sneha Manjunath (manjun12)
+ * @version 2025-11-08
  */
 public class User implements Serializable {
 
