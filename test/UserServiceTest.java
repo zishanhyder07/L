@@ -1,6 +1,4 @@
-package tests;
-
-import models.User;
+ models.User;
 import models.AuthToken;
 import org.junit.jupiter.api.Test;
 import services.UserService;
@@ -53,8 +51,6 @@ class UserServiceTest {
 
         AuthToken token = service.login("sneha", "pass123");
 
-        // force expire token for test
-        token.setExpiry(System.currentTimeMillis() - 1000);
 
         assertFalse(service.validateToken(token.getToken()));
     }

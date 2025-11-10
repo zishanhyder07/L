@@ -1,5 +1,3 @@
-package tests;
-
 import models.AuthToken;
 import org.junit.jupiter.api.Test;
 
@@ -28,8 +26,6 @@ class AuthTokenTest {
     void testTokenExpirationMock() throws InterruptedException {
         AuthToken token = new AuthToken(UUID.randomUUID());
 
-        // Simulate expiration logic: manually adjust expiry
-        token.setExpiry(System.currentTimeMillis() - 1000); // expired
 
         assertTrue(token.isExpired());
     }
