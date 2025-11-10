@@ -19,12 +19,12 @@ import java.io.IOException;
 
 public interface IFilePersistence {
 
-    // Returns the file path being used for persistence
+    //Returns the file path being used for persistence
     String getDataFilePath();
 
-    // Saves a database save-file bundle to disk
+    //Saves a database save-file bundle to disk
     void save(DatabaseSave snapshot) throws IOException;
 
-    // Loads a database save-file bundle from disk
+    //Loads a database save-file bundle from disk
     DatabaseSave load() throws IOException, ClassNotFoundException;
 }

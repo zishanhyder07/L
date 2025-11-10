@@ -19,19 +19,19 @@ import java.util.*;
 
 public interface IDatabaseSave {
 
-    // Returns the events list
+    //Returns the events list
     List<Event> getEvents();
 
-    // Returns the timeslots list
+    //Returns the timeslots list
     List<Timeslot> getTimeslots();
 
-    // Returns the seating charts list
+    //Returns the seating charts list
     List<SeatingChart> getCharts();
 
-    // Returns the reservations list
+    //Returns the reservations list
     List<Reservation> getReservations();
 
-    // Creates an empty save
+    //Creates an empty save
     static IDatabaseSave empty() {
         return null;
     }
