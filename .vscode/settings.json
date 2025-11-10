@@ -1,0 +1,12 @@
+{
+  "java.project.sourcePaths": [
+    "src",
+    "test"
+  ],
+  "java.project.outputPath": "out",
+  "java.project.referencedLibraries": [
+    "lib/**/*.jar"
+  ],
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.test.defaultConfig": "JUnit 5"
+}
