@@ -1,8 +1,12 @@
 package interfaces;
 
-import models.*;
+import models.SeatingChart;
+import models.Show;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
+
 /**
  * Interface for managing shows/events and seating arrangements.
  */
