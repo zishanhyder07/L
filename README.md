@@ -17,6 +17,91 @@ We decided to go with Option 2 in the Project Handout. Thus, this project implem
 
 ---
 
+## Compilation and Testing
+
+## Running Tests
+
+### **In Visual Studio Code**
+
+1. **Install Extension:**
+   - Install the "Test Runner for Java" extension (by Microsoft) from the VS Code marketplace
+   - Or use the "Extension Pack for Java" which includes test support
+
+2. **Running Tests:**
+   - Open the test file you want to run (e.g., `test/DatabaseTests.java`)
+   - You should see a "Run Test" or play icon above the class declaration or individual `@Test` methods
+   - Click the icon to run the test(s)
+
+3. **Run All Tests:**
+   - Open the **Testing** panel (left sidebar, test icon)
+   - Right-click the project root or `test/` folder
+   - Select "Run Tests"
+   - Results will appear in the Test Explorer panel
+
+4. **View Results:**
+   - Passed tests show with a green checkmark ✔
+   - Failed tests show with a red X ✘
+   - Click on a failed test to see the error details
+
+### **In IntelliJ IDEA**
+
+1. **Running a Single Test Class:**
+   - Right-click on a test file (e.g., `DatabaseTests.java`)
+   - Select **Run 'DatabaseTests'** (or press `Ctrl+Shift+F10` on Windows/Linux, `Cmd+Shift+R` on macOS)
+
+2. **Running a Single Test Method:**
+   - Right-click on a specific `@Test` method
+   - Select **Run 'testDatabaseBookSeats()'** (method name will vary)
+   - Or click the green play icon next to the method name
+
+3. **Run All Tests in Project:**
+   - Right-click on the `test/` folder
+   - Select **Run Tests in 'test'** (or press `Ctrl+Shift+F10`)
+
+4. **Run All Tests:**
+   - Navigate to **Run** → **Run...** in the menu
+   - Select "All Tests" from the configuration menu
+   - Or use the keyboard shortcut shown
+
+5. **View Results:**
+   - Results appear in the **Run** panel at the bottom of the screen
+   - Green bars indicate passing tests
+   - Red bars indicate failing tests
+   - Click on a failed test to jump to the assertion that failed
+   - See the stack trace in the bottom panel
+
+6. **Test Explorer:**
+   - Open the **Run** tool window to see a hierarchical view of all tests
+   - Expand/collapse test classes to see individual test methods
+   - Right-click any test node to run just that test
+
+### **Command Line (Alternative)**
+
+If you prefer to run tests from the terminal:
+
+```bash
+# Compile source code
+find src -name "*.java" | xargs javac -d target/classes -cp src
+
+# Compile tests
+javac -d target/test-classes -cp "target/classes:lib/*" test/*.java
+
+# Run all tests
+java -jar lib/junit-platform-console-standalone-1.10.1.jar \
+  --classpath target/test-classes:target/classes \
+  --scan-classpath
+```
+
+### **Current Test Status**
+
+- **Total Tests:** 79
+- **Passing Tests:** 73
+- **Failing Tests:** 6
+
+See test failure details in your IDE or console output for specific issues to address.
+
+---
+
 ## Who submitted which part
 
 Phase 1: Charles C. submitted on Vocareum
