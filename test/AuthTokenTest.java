@@ -5,6 +5,13 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for the {@link models.AuthToken} class.
+ * Verifies correct token creation, storage, and identity behavior.
+ * @author Sneha Manjunath (manjun12)
+ * @version 2025-11-08
+ */
+
 class AuthTokenTest {
 
     @Test
