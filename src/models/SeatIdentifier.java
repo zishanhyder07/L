@@ -1,6 +1,8 @@
 package models;
 
-public class SeatIdentifier {
+import interfaces.ISeatIdentifier;
+
+public class SeatIdentifier implements ISeatIdentifier {
     private String seatId;
     private String category;
 

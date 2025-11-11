@@ -1,8 +1,10 @@
 package models;
 
+import interfaces.IPaymentInfo;
+
 import java.math.BigDecimal;
 
-public class PaymentInfo {
+public class PaymentInfo implements IPaymentInfo {
     private BigDecimal amount;
     private String paymentMethod;
 

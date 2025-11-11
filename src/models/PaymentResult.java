@@ -1,6 +1,8 @@
 package models;
 
-public class PaymentResult {
+import interfaces.IPaymentResult;
+
+public class PaymentResult implements IPaymentResult {
     private boolean success;
     private String message;
     private String transactionId;
