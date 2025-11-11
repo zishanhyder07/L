@@ -5,6 +5,13 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for the {@link models.User} class.
+ * Ensures user creation, equality, and hash behavior function as expected.
+ * @author Sneha Manjunath (manjun12)
+ * @version 2025-11-09
+ */
+
 class UserTest {
 
     @Test
