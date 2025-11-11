@@ -31,7 +31,7 @@ public class Pricing implements IPricing {
         }
 
         // Get custom pricing scheme for this show (if it exists)
-        PricingScheme scheme = schemes.get(Optional.of(showId));
+        PricingScheme scheme = schemes.get(showId);
         double total = 0.0;
 
         // Calculate price for each seat
@@ -79,6 +79,6 @@ public class Pricing implements IPricing {
      */
     @Override
     public PricingScheme getPricingScheme(int showId) {
-        return schemes.get(Optional.of(showId));
+        return schemes.get(showId);
     }
 }
