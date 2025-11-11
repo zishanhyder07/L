@@ -228,7 +228,7 @@ Phase 1: Charles C. submitted on Vocareum
 - `UserTest` validating: user object creation, getter behavior, secure password handling (no plaintext exposed)
 
 **Relationships:**
-- Used by login.UserService to create and lookup user accounts
+- Used by `login.UserService` to create and lookup user accounts
 - Will later integrate with database storage layer (DB team)
 
 ### models/AuthToken
@@ -241,7 +241,7 @@ Phase 1: Charles C. submitted on Vocareum
 - `AuthTokenTest` validating: token creation, user association, timestamp initialization
   
 **Relationships:**
-- Returned by UserService.login when credentials are valid
+- Returned by `UserService.login` when credentials are valid
 - Used to indicate valid authenticated sessions
 
 ### services/UserService
@@ -255,8 +255,8 @@ Phase 1: Charles C. submitted on Vocareum
 - `UserServiceTest` verifying: successful registration, login success & failure cases, duplicate email rejection, password hashing usage
 
 **Relationships:**
-- Uses User to store account info
-- Uses PasswordUtils to hash & verify passwords
+- Uses `User` to store account info
+- Uses `PasswordUtils` to hash & verify passwords
 - Will later delegate data storage to Database module (Role 1)
 
 ### utils/PasswordUtils
@@ -268,7 +268,7 @@ Phase 1: Charles C. submitted on Vocareum
 - `PasswordUtilsTest` validating: hash format, same input → same hash, incorrect password detection
   
 **Relationships:**
-- Used exclusively by UserService for credential security
+- Used exclusively by `UserService` for credential security
 
 ### interfaces/IDatabase
 **Functionality:**
