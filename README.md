@@ -124,7 +124,7 @@ Phase 1: Charles C. submitted on Vocareum
 
 **Relationships:**
 - Implements `IDatabase` interface
-- Manages collections of `models.*` objects (Event, Timeslot, SeatingChart, Reservation, etc.)
+- Manages collections of `models/*` objects (Event, Timeslot, SeatingChart, Reservation, etc.)
 - Delegates file I/O to `FilePersistence`
 - Consults `PricingRule` objects for dynamic pricing logic
 
@@ -137,8 +137,8 @@ Phase 1: Charles C. submitted on Vocareum
 - Indirectly via database persistence tests
 
 **Relationships:**
-- Implements `interfaces.IFilePersistence`
-- Used internally by `database.Database`
+- Implements `interfaces/IFilePersistence`
+- Used internally by `database/Database`
 
 ### models/Seat
 **Functionality:**
@@ -148,7 +148,7 @@ Phase 1: Charles C. submitted on Vocareum
 - `testSeatBasics` (attributes and status changes)
 
 **Relationships:**
-- Contained within `models.SeatingChart` and read by `database.Database` for availability/pricing
+- Contained within `models/SeatingChart` and read by `database/Database` for availability/pricing
 
 ### models/SeatingChart
 **Functionality:**
@@ -161,8 +161,8 @@ Phase 1: Charles C. submitted on Vocareum
 - `testMainFloorAndBalconyIndependent` (no cross-contamination of layouts)
 
 **Relationships:**
-- Referenced by `models.Timeslot` via `seatingChartId`
-- Used extensively by `database.Database` for booking logic
+- Referenced by `models/Timeslot` via `seatingChartId`
+- Used extensively by `database/Database` for booking logic
 
 ### models/Reservation
 **Functionality:**
@@ -174,8 +174,8 @@ Phase 1: Charles C. submitted on Vocareum
 - Indirectly through booking/cancellation/persistence tests
 
 **Relationships:**
-- Created/managed by `database.Database`
-- Linked to `models.Timeslot` by `timeslotId`
+- Created/managed by `database/Database`
+- Linked to `models/Timeslot` by `timeslotId`
 
 ### models/Event
 **Functionality:**
@@ -185,8 +185,8 @@ Phase 1: Charles C. submitted on Vocareum
 - `testEventTimeslotLink` (via `Timeslot.eventId`)
 
 **Relationships:**
-- Referenced by `models.Timeslot.eventId`
-- Upserted via `database.Database`
+- Referenced by `models/Timeslot.eventId`
+- Upserted via `database/Database`
 
 ### models/Timeslot
 **Functionality:**
@@ -216,7 +216,7 @@ Phase 1: Charles C. submitted on Vocareum
 - `testPricingRuleBasics`, `testPricingRuleSetters`, `testPricingRuleCategories`
 
 **Relationships:**
-- Consulted by pricing logic in later roles/phases; current base pricing is embedded in `Database.bookSeats`
+- Consulted by pricing logic in later roles/phases; current base pricing is embedded in `database/Database.bookSeats`
 
 ### models/User
 **Functionality:**
@@ -225,10 +225,10 @@ Phase 1: Charles C. submitted on Vocareum
 - Serializable to support future persistence integration
 
 **Tested by:**
-- `UserTest` validating: user object creation, getter behavior, secure password handling (no plaintext exposed)
+- Manual login & registration test flow (future automated tests planned)
 
 **Relationships:**
-- Used by `login.UserService` to create and lookup user accounts
+- Used by login `services/UserService` to create and lookup user accounts
 - Will later integrate with database storage layer (DB team)
 
 ### models/AuthToken
@@ -238,10 +238,11 @@ Phase 1: Charles C. submitted on Vocareum
 - Enables session handling without exposing sensitive info
 
 **Tested by:**
-- `AuthTokenTest` validating: token creation, user association, timestamp initialization
-  
+- Manual login workflow (token creation & use)
+- Future UI session testing
+
 **Relationships:**
-- Returned by `UserService.login` when credentials are valid
+- Returned by `services/UserService.login` when credentials are valid
 - Used to indicate valid authenticated sessions
 
 ### services/UserService
@@ -252,12 +253,13 @@ Phase 1: Charles C. submitted on Vocareum
 - Provides user lookup & validation methods
 
 **Tested by:**
-- `UserServiceTest` verifying: successful registration, login success & failure cases, duplicate email rejection, password hashing usage
+- Manual account creation and login verification
+- Future phases will include JUnit authentication tests
 
 **Relationships:**
-- Uses `User` to store account info
-- Uses `PasswordUtils` to hash & verify passwords
-- Will later delegate data storage to Database module (Role 1)
+- Uses `models/User` to store account info
+- Uses `utils/PasswordUtils` to hash & verify passwords
+- Will later delegate data storage to `database/Database` module
 
 ### utils/PasswordUtils
 **Functionality:**
@@ -265,22 +267,389 @@ Phase 1: Charles C. submitted on Vocareum
 - Verifies plain input vs. stored password hash
 
 **Tested by:**
-- `PasswordUtilsTest` validating: hash format, same input → same hash, incorrect password detection
-  
+- Manual password match & mismatch check
+- Future integration and unit tests planned
+
 **Relationships:**
-- Used exclusively by `UserService` for credential security
+- Used exclusively by `services/UserService` for credential security
 
 ### interfaces/IDatabase
 **Functionality:**
 - Contract for database operations (save/load, availability, booking/cancel, upserts)
 
 **Relationships:**
-- Implemented by `database.Database` for loose coupling
+- Implemented by `database/Database` for loose coupling
 
 ### interfaces/IFilePersistence
 **Functionality:**
 - Contract for saving/loading data snapshots to disk
 
 **Relationships:**
-- Implemented by `database.FilePersistence`
+- Implemented by `database/FilePersistence`
+
+### models/Show
+**Functionality:**
+- Represents a single occurrence of an Event on a specific date and time
+- Contains event reference, show date, show time, unique show ID, and seating chart
+- Factory methods for creating shows with associated seating arrangements
+
+**Tested by:**
+- `testShowInitialization` (constructor and field initialization)
+- `testShowGeneratesUniqueIds` (unique ID generation)
+- `testEventFieldsAccess` (event field access)
+- `testSetAndGetSeatingChart` (seating chart association)
+- `testToStringContainsKeyInfo` (string representation)
+
+**Relationships:**
+- References `models/Event` to link show to parent event
+- Associates with `models/SeatingChart` for seat layout
+- Used by server-side management to create and manage shows
+
+### models/Payment
+**Functionality:**
+- Handles payment processing for reservations
+- Processes payment information and validates payment details
+- Tracks payment status (success/failure)
+
+**Tested by:**
+- `testProcessPaymentSuccess` (successful payment processing)
+- `testProcessPaymentFailure` (failed payment handling)
+- `testProcessPaymentWithNullInfo` (null payment info handling)
+- `testProcessPaymentWithMissingMethod` (missing payment method handling)
+- `testProcessPaymentWithInvalidAmount` (invalid amount handling)
+
+**Relationships:**
+- Uses `models/PaymentInfo` for payment details
+- Returns `models/PaymentResult` for payment outcome
+- Integrates with database for recording payment records
+
+### models/PaymentInfo
+**Functionality:**
+- Represents payment details including amount and payment method
+- Stores payment method (e.g., "Credit Card", "PayPal")
+- Manages payment amount as BigDecimal
+
+**Tested by:**
+- `testDefaultValues` (initial state)
+- `testSetAndGetAmount` (amount management)
+- `testSetAndGetPaymentMethod` (payment method management)
+
+**Relationships:**
+- Implements `interfaces/IPaymentInfo`
+- Used by `models/Payment` for processing payments
+- Contains financial information for transactions
+
+### models/PaymentResult
+**Functionality:**
+- Represents the outcome of a payment transaction
+- Tracks success/failure status, transaction ID, and optional message
+- Provides detailed payment result information
+
+**Tested by:**
+- `testPaymentResultSuccess` (successful result)
+- `testPaymentResultFailure` (failed result)
+- `testPaymentResultNullMessage` (null message handling)
+- `testPaymentResultEmptyMessage` (empty message handling)
+
+**Relationships:**
+- Implements `interfaces/IPaymentResult`
+- Returned by `models/Payment.processPayment()`
+- Used to communicate payment status to clients
+
+### models/Pricing
+**Functionality:**
+- Manages pricing calculations and pricing scheme updates
+- Computes total price based on seat categories
+- Supports dynamic pricing scheme changes
+
+**Tested by:**
+- `testUpdateAndGetPricingScheme` (scheme management)
+- `testCalculateTotalPriceWithDefaultPrices` (price calculation)
+- `testCalculateTotalPriceWithNoSeats` (empty seat handling)
+
+**Relationships:**
+- Implements `interfaces/IPricing`
+- Uses `models/PricingScheme` for category-based pricing
+- Consulted by `database/Database` for seat pricing
+
+### models/PricingScheme
+**Functionality:**
+- Defines pricing structure for different seat categories
+- Maps category names to their prices
+- Supports flexible category-based pricing
+
+**Tested by:**
+- `testSetAndGetCategoryPrice` (category price management)
+- `testGetPriceForUnsetCategory` (unset category handling)
+
+**Relationships:**
+- Implements `interfaces/IPricingScheme`
+- Used by `models/Pricing` for price lookups
+- Allows variable pricing by seat category
+
+### models/SeatIdentifier
+**Functionality:**
+- Represents a unique seat identifier with category information
+- Stores seat ID (e.g., "A12") and seat category (e.g., "PREMIUM")
+- Provides access to both seat identity and classification
+
+**Tested by:**
+- `testConstructorAndGetters` (initialization and getters)
+- `testDifferentValues` (different seat values)
+- `testNullSeatIdAllowed` (null ID handling)
+- `testNullCategoryAllowed` (null category handling)
+- `testEmptyStringsAllowed` (empty string handling)
+
+**Relationships:**
+- Implements `interfaces/ISeatIdentifier`
+- Used to identify and classify seats for booking
+- Alternative representation to `models/Seat` for certain operations
+
+### models/ServerSide
+**Functionality:**
+- Manages server-side administrative operations
+- Creates shows with seating arrangements
+- Sets variable pricing rules and locks out sections
+- Tracks created shows with auto-incrementing IDs
+
+**Tested by:**
+- `testCreateShowStoresShowAndAssignsId` (show creation)
+- `testMultipleShowIdsIncrement` (ID auto-increment)
+- `testSetSeatingArrangementAssignsChart` (seating assignment)
+- `testLockOutSectionMarksSeatsBooked` (section lockout)
+- `testSetVariablePricingRulesDoesNotCrash` (pricing rule assignment)
+- `testLockOutSectionDoesNothingIfNoShow` (error handling)
+
+**Relationships:**
+- Implements `interfaces/IServerSide`
+- Manages `models/Show` collection
+- Associates seating charts with shows
+- Implements pricing rule management
+
+### models/User
+**Functionality:**
+- Represents a user account in the system
+- Stores immutable user ID, username, and hashed password
+- Never stores plaintext passwords for security
+- Serializable for persistence
+
+**Tested by:**
+- `testUserCreation` (user instantiation)
+- `testUserEquality` (equality comparison)
+- `testUserNotEqual` (inequality verification)
+
+**Relationships:**
+- Implements `interfaces/IUser` (implicitly through Serializable)
+- Used by `services/UserService` for authentication
+- Created during user registration
+
+### models/AuthToken
+**Functionality:**
+- Represents a temporary authentication session token
+- Tracks authenticated user and token expiration (3-hour validity)
+- Provides secure session management without exposing credentials
+
+**Tested by:**
+- `testTokenCreation` (token instantiation)
+- `testTokenNotExpiredInitially` (expiration state on creation)
+- `testTokenExpirationMock` (expiration checking)
+
+**Relationships:**
+- Returned by `services/UserService.login()` on successful authentication
+- Used to identify authenticated sessions
+- Validates user sessions across requests
+
+### models/PaymentException
+**Functionality:**
+- Custom exception for payment-related errors
+- Extends Exception for payment operation failures
+- Used to signal payment processing issues
+
+**Relationships:**
+- Thrown by `models/Payment` when payment processing fails
+- Caught by higher-level modules for error handling
+
+### models/ReservationException
+**Functionality:**
+- Custom exception for reservation-related errors
+- Extends Exception for invalid reservation operations
+- Used to signal booking/cancellation failures
+
+**Relationships:**
+- Thrown by `database/Database` during booking/cancellation operations
+- Caught by service layer for error handling and user notification
+
+### models/AuthorizedException
+**Functionality:**
+- Custom exception for authorization failures
+- Extends Exception for access control violations
+- Used to signal authentication/authorization issues
+
+**Relationships:**
+- Thrown by `services/UserService` for invalid credentials or unauthorized access
+- Caught by higher-level modules for security enforcement
+
+### services/UserService
+**Functionality:**
+- Handles user registration and login authentication
+- Maintains in-memory user store (temporary for Phase 1)
+- Hashes passwords using SHA-256 and verifies login credentials
+- Manages authentication tokens and session validation
+
+**Tested by:**
+- `testUserRegistration` (user account creation)
+- `testDuplicateRegistrationThrows` (duplicate user prevention)
+- `testSuccessfulLogin` (authentication success)
+- `testLoginInvalidCredentials` (authentication failure)
+- `testValidateExpiredToken` (token expiration validation)
+
+**Relationships:**
+- Implements `interfaces/IUserService`
+- Uses `models/User` to store account information
+- Uses `models/AuthToken` for session management
+- Uses `utils/PasswordUtils` for secure password handling
+- Will integrate with `database/Database` in Phase 2 for persistence
+
+### utils/PasswordUtils
+**Functionality:**
+- Provides secure password hashing using SHA-256 algorithm
+- Encodes hashes with Base64 for storage
+- Verifies plaintext passwords against stored hashes
+
+**Tested by:**
+- `testHashNotPlainText` (hash non-equivalence to plaintext)
+- `testVerifyCorrectPassword` (correct password verification)
+- `testVerifyWrongPassword` (wrong password rejection)
+
+**Relationships:**
+- Used exclusively by `services/UserService` for credential security
+- Ensures passwords are never stored in plaintext
+
+### interfaces/IEvent
+**Functionality:**
+- Contract for event/show metadata operations
+- Defines getters/setters for event properties
+
+**Relationships:**
+- Implemented by `models/Event`
+- Used by `models/Timeslot` to reference parent event
+
+### interfaces/ITimeslot
+**Functionality:**
+- Contract for scheduled show operations
+- Defines getters/setters for timeslot properties
+
+**Relationships:**
+- Implemented by `models/Timeslot`
+- Used by `database/Database` for availability and booking queries
+
+### interfaces/ISeatingChart
+**Functionality:**
+- Contract for seating grid operations
+- Defines seat access and availability query methods
+
+**Relationships:**
+- Implemented by `models/SeatingChart`
+- Used by `models/Timeslot` and `database/Database` for seat management
+
+### interfaces/IReservation
+**Functionality:**
+- Contract for reservation/booking operations
+- Defines getters/setters for reservation properties
+
+**Relationships:**
+- Implemented by `models/Reservation`
+- Returned by `database/Database.bookSeats()`
+
+### interfaces/ISeat
+**Functionality:**
+- Contract for individual seat operations
+- Defines getters/setters for seat properties
+
+**Relationships:**
+- Implemented by `models/Seat`
+- Contained within `models/SeatingChart`
+
+### interfaces/IPricing
+**Functionality:**
+- Contract for pricing calculations and scheme management
+
+**Relationships:**
+- Implemented by `models/Pricing`
+- Consulted by `database/Database` for seat pricing
+
+### interfaces/IPricingRule
+**Functionality:**
+- Contract for pricing rules by seat category
+
+**Relationships:**
+- Implemented by `models/PricingRule`
+- Used by pricing system for category-based price lookups
+
+### interfaces/IPricingScheme
+**Functionality:**
+- Contract for category-to-price mapping operations
+
+**Relationships:**
+- Implemented by `models/PricingScheme`
+- Used by `models/Pricing` for price lookups
+
+### interfaces/ISeatIdentifier
+**Functionality:**
+- Contract for seat identification with category information
+
+**Relationships:**
+- Implemented by `models/SeatIdentifier`
+- Alternative interface to ISeat for certain use cases
+
+### interfaces/IPayment
+**Functionality:**
+- Contract for payment processing operations
+
+**Relationships:**
+- Implemented by `models/Payment`
+- Handles payment transactions for reservations
+
+### interfaces/IPaymentInfo
+**Functionality:**
+- Contract for payment detail operations
+
+**Relationships:**
+- Implemented by `models/PaymentInfo`
+- Used by `models/Payment` for transaction processing
+
+### interfaces/IPaymentRecord
+**Functionality:**
+- Contract for payment transaction records
+
+**Relationships:**
+- Implemented by `models/PaymentRecord`
+- Used by `database/Database` to record payment history
+
+### interfaces/IPaymentResult
+**Functionality:**
+- Contract for payment outcome information
+
+**Relationships:**
+- Implemented by `models/PaymentResult`
+- Returned by `models/Payment.processPayment()`
+
+### interfaces/IServerSide
+**Functionality:**
+- Contract for server-side administrative operations
+
+**Relationships:**
+- Implemented by `models/ServerSide`
+- Provides show management and pricing rule configuration
+
+### interfaces/IUserService
+**Functionality:**
+- Contract for user registration and authentication operations
+
+**Relationships:**
+- Implemented by `services/UserService`
+- Provides login, registration, and token validation
+
+
+````
 
