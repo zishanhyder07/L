@@ -1,10 +1,15 @@
-package models;
-
 import org.junit.jupiter.api.Test;
+
+import models.Seat;
+import models.SeatingChart;
+import models.ServerSide;
+import models.Show;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -36,8 +41,8 @@ public class ServerSideTest {
         Show show = server.getShow(1);
 
         assertNotNull(show);
-        assertEquals(date, show.getDate());
-        assertEquals(time, show.getTime());
+        assertEquals(date, show.getShowDate());
+        assertEquals(time, show.getShowTime());
         assertEquals("Hamlet", show.getEvent().getName());
     }
 
@@ -58,7 +63,7 @@ public class ServerSideTest {
         ServerSide server = new ServerSide();
         server.createShow("Wicked", LocalDate.now(), LocalTime.NOON, 1);
 
-        SeatingChart chart = new SeatingChart(2, 2);
+        SeatingChart chart = new SeatingChart(UUID.randomUUID(), "GRID", 2, 2, "Test Chart");
         server.setSeatingArrangement(1, chart);
 
         assertEquals(chart, server.getShow(1).getSeatingChart());
@@ -69,7 +74,7 @@ public class ServerSideTest {
         ServerSide server = new ServerSide();
         server.createShow("Hamilton", LocalDate.now(), LocalTime.NOON, 1);
 
-        SeatingChart chart = new SeatingChart(2, 3); // rows A & B, 3 seats each
+        SeatingChart chart = new SeatingChart(UUID.randomUUID(), "GRID", 2, 3, "Test Chart"); // rows A & B, 3 seats each
         server.setSeatingArrangement(1, chart);
 
         server.lockOutSection(1, "A"); // Lock row A

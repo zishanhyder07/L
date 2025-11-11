@@ -1,6 +1,9 @@
-package models;
-
 import org.junit.jupiter.api.Test;
+
+import models.Event;
+import models.SeatingChart;
+import models.Show;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.UUID;
@@ -71,7 +74,7 @@ public class ShowTest {
     public void testSetAndGetSeatingChart() {
         Event event = createEvent();
         Show show = new Show(event, LocalDate.now(), LocalTime.NOON);
-        SeatingChart chart = new SeatingChart(3, 3);
+        SeatingChart chart = new SeatingChart(UUID.randomUUID(), "GRID", 3, 3, "Test Chart");
 
         show.setSeatingChart(chart);
 

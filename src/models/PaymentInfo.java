@@ -10,7 +10,7 @@ import java.math.BigDecimal;
  * the payment method used. Implements the IPaymentInfo interface.
  *
  * @author Ish Balaji
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public class PaymentInfo implements IPaymentInfo {
