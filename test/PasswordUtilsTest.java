@@ -3,6 +3,13 @@ import utils.PasswordUtils;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for {@link utils.PasswordUtils}.
+ * Ensures secure hashing and validation behavior.
+ * @author Sneha Manjunath (manjun12)
+ * @version 2025-11-08
+ */
+
 class PasswordUtilsTest {
 
     @Test
