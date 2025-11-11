@@ -15,10 +15,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * - date and time storage
  * - unique UUID assignment
  *
- * Also tests seating chart assignment and string output integrity.
- *
- * Ensures Show objects correctly wrap Event information and runtime data.
- *
  * @author Sneha Manjunath (manjun12)
  * @version 2025-11-10
  */
