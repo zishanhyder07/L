@@ -1,6 +1,8 @@
 package interfaces;
 
-import models.*;
+import models.PricingScheme;
+import models.SeatIdentifier;
+import java.util.List;
 
 /**
  * Interface for computing prices and managing variable pricing schemes.
