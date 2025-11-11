@@ -5,6 +5,13 @@ import services.UserService;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for the {@link services.UserService} class.
+ * Validates user registration, login, and credential checking behavior.
+ * @author Sneha Manjunath (manjun12)
+ * @version 2025-11-09
+ */
+
 class UserServiceTest {
 
     @Test
