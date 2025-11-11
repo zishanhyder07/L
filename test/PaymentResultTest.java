@@ -1,7 +1,7 @@
-package models;
-
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+
+import models.PaymentResult;
 
 /**
  * Unit tests for the PaymentResult class.
