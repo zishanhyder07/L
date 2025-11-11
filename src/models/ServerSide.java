@@ -19,78 +19,96 @@ import java.util.*;
 
 public class ServerSide implements IServerSide {
 
-    private Events events; // Reference to Events service for show management
-    private Pricing pricing; // Reference to Pricing service for price management
+    private final Map<Integer, Show> shows = new HashMap<>(); //map storing thorugh integer IDs
+    private int nextShowId = 1; //counter to create the unique IDs
 
     /**
-     * Constructor - requires Events and Pricing services
-     * @param events The Events service instance
-     * @param pricing The Pricing service instance
-     */
-    public ServerSide(Events events, Pricing pricing) {
-        this.events = events;
-        this.pricing = pricing;
-    }
-
-    /**
-     * Creates a new show in the system
-     * @param name Show name (e.g., "Hamilton")
-     * @param date Date of the show
-     * @param time Time of the show
-     * @param seatingChartId ID of seating chart to use (currently not used)
+     * Creates a new Show with the given name, date, and time.
+     * Generates a new Event container for the show internally.
+     * The seatingChartId parameter is currently unused.
+     *
+     * @param name           Name of the show/event
+     * @param date           Date of the show
+     * @param time           Time of the show
+     * @param seatingChartId ID of the seating chart to use (not currently used)
      */
     @Override
     public void createShow(String name, LocalDate date, LocalTime time, int seatingChartId) {
-        // Delegates to Events service to create the show
-        // Note: seatingChartId parameter is currently ignored
-        events.createShow(name, date, time, null);
+        // Create a simple Event object for this show
+        Event event = new Event(UUID.randomUUID(), name, "", date, date);
+
+        // Create a Show with the event, date, and time
+        Show show = new Show(event, date, time);
+
+        // Generate a unique show ID and store it in the map
+        int showId = nextShowId++;
+        shows.put(showId, show);
     }
 
     /**
-     * Sets the seating arrangement for a show
-     * @param showId The show to configure
-     * @param chart The seating chart to assign
+     * Assigns a seating chart to a show.
+     *
+     * @param showId ID of the show to assign the chart to
+     * @param chart  SeatingChart object to associate with the show
      */
     @Override
     public void setSeatingArrangement(int showId, SeatingChart chart) {
-        Show show = events.getShow(showId);
-        if (show != null && chart != null) {
-            // Associates the seating chart with this show's event
-            // Note: This sets the Event's ID to the chart's ID (might need review)
-            show.getEvent().setId(chart.getId());
+        Show show = shows.get(showId);
+        if (show != null) {
+            show.setSeatingChart(chart); // Attach seating chart to the show
         }
     }
 
     /**
-     * Locks out a section for a specific show
-     * Used for VIP events, reserved sections, maintenance, etc.
-     * @param showId The show to lock the section for
-     * @param sectionId The section identifier to lock
+     * Locks out a section of seats for a specific show.
+     * Updates seat statuses to "BOOKED" for all seats whose ID starts with sectionId.
+     * Example: sectionId = "A" locks all seats in row A.
+     *
+     * @param showId    ID of the show
+     * @param sectionId Section identifier to lock
      */
     @Override
     public void lockOutSection(int showId, String sectionId) {
-        // Delegates to Events service
-        events.lockSection(showId, sectionId);
+        Show show = shows.get(showId);
+        if (show == null || show.getSeatingChart() == null) return;
+
+        SeatingChart chart = show.getSeatingChart();
+
+        // Iterate over all seats and lock matching section
+        for (int r = 0; r < chart.getRows(); r++) {
+            for (int c = 0; c < chart.getCols(); c++) {
+                Seat seat = chart.getSeat(r, c);
+                if (seat != null && seat.getId().startsWith(sectionId)) {
+                    seat.setStatus("BOOKED"); // mark seat as locked/booked
+                }
+            }
+        }
     }
 
     /**
-     * Sets variable pricing rules for a show
-     * Allows shows to have custom pricing (e.g., opening night costs more)
-     * @param showId The show to set pricing for
-     * @param rules Map of pricing rules (category -> price)
+     * Sets variable pricing rules for a show.
+     * Currently a placeholder; TODO: apply rules from the input map.
+     *
+     * @param showId ID of the show
+     * @param rules  Map of pricing rules (category -> price or other)
      */
     @Override
     public void setVariablePricingRules(int showId, Map<String, Object> rules) {
-        // Validate input
-        if (rules == null) {
-            return;
+        Show show = shows.get(showId);
+        if (show != null) {
+            PricingScheme scheme = new PricingScheme();
+            // TODO: apply rules from map to scheme
+            // show.setPricingScheme(scheme); // if Show had pricing support
         }
+    }
 
-        // Create new pricing scheme and apply rules
-        PricingScheme scheme = new PricingScheme();
-        // TODO: Apply rules from the map to the scheme
-
-        // Update the pricing for this show
-        pricing.updatePricingScheme(showId, scheme);
+    /**
+     * Helper method to retrieve a Show object by its ID.
+     *
+     * @param showId ID of the show
+     * @return the Show object, or null if not found
+     */
+    public Show getShow(int showId) {
+        return shows.get(showId);
     }
 }
