@@ -140,7 +140,7 @@ Phase 1: Charles C. submitted on Vocareum
 - Serializable to support future persistence integration
 
 **Tested by:**
-- Manual login & registration test flow (future automated tests planned)
+- `UserTest` validating: user object creation, getter behavior, secure password handling (no plaintext exposed)
 
 **Relationships:**
 - Used by login.UserService to create and lookup user accounts
@@ -153,9 +153,8 @@ Phase 1: Charles C. submitted on Vocareum
 - Enables session handling without exposing sensitive info
 
 **Tested by:**
-- Manual login workflow (token creation & use)
-- Future UI session testing
-
+- `AuthTokenTest` validating: token creation, user association, timestamp initialization
+  
 **Relationships:**
 - Returned by UserService.login when credentials are valid
 - Used to indicate valid authenticated sessions
@@ -163,13 +162,12 @@ Phase 1: Charles C. submitted on Vocareum
 ### services/UserService
 **Functionality:**
 - Handles user registration and login authentication
-Temporary in-memory user store to avoid conflicts with DB module
-Hashes passwords and verifies login credentials
-Provides user lookup & validation methods
+- Temporary in-memory user store to avoid conflicts with DB module
+- Hashes passwords and verifies login credentials
+- Provides user lookup & validation methods
 
 **Tested by:**
-- Manual account creation and login verification
-- Future phases will include JUnit authentication tests
+- `UserServiceTest` verifying: successful registration, login success & failure cases, duplicate email rejection, password hashing usage
 
 **Relationships:**
 - Uses User to store account info
@@ -182,9 +180,8 @@ Provides user lookup & validation methods
 - Verifies plain input vs. stored password hash
 
 **Tested by:**
-- Manual password match & mismatch check
-- Future integration and unit tests planned
-
+- `PasswordUtilsTest` validating: hash format, same input → same hash, incorrect password detection
+  
 **Relationships:**
 - Used exclusively by UserService for credential security
 
