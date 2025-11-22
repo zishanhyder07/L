@@ -14,6 +14,7 @@ package server;
  */
 public class ClientHandler implements Runnable {
 
+    private final Database database;
     private final Socket socket;
 
     ClientHandler(Socket socket) {
