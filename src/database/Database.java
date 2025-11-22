@@ -41,8 +41,8 @@ public class Database implements IDatabase {
         this.persistence = new FilePersistence(dataFilePath);
     }
 
-    //Save data to file
-    public void save() throws IOException {
+    //Save data to file - SYNCHRONIZED for thread safety
+    public synchronized void save() throws IOException {
         persistence.events = events;
         persistence.timeslots = timeslots;
         persistence.charts = charts;
@@ -50,8 +50,8 @@ public class Database implements IDatabase {
         persistence.save();
     }
 
-    //Load data from file
-    public void load() throws IOException, ClassNotFoundException {
+    //Load data from file - SYNCHRONIZED for thread safety
+    public synchronized void load() throws IOException, ClassNotFoundException {
         FilePersistence loadedPersistence = FilePersistence.load(persistence.getFilePath());
         
         events = (ArrayList<Event>) loadedPersistence.getEvents();
@@ -105,7 +105,8 @@ public class Database implements IDatabase {
     //getAvailableSeats() - Returns all the seats that can be booked for a specific timeslot
     //Takes a timeslot ID (like a specific Friday 7pm showing)
     //Returns a list of all Seat objects that have status "AVAILABLE"
-    public List<Seat> getAvailableSeats(UUID timeslotId) {
+    //SYNCHRONIZED for thread safety - ensures consistent view of seat availability
+    public synchronized List<Seat> getAvailableSeats(UUID timeslotId) {
         Timeslot timeslot = findTimeslotById(timeslotId);
         if (timeslot == null) {
             return new ArrayList<>(); //Return empty list if timeslot not found
@@ -127,9 +128,9 @@ public class Database implements IDatabase {
     //6. Calculate price (for now i set it to standard=$10, premium=$15)
     //7. Save the reservation to our list
     //8. Return the reservation
-    //Returns null if something went wrong (missing timeslot, unavailable seat,
-    //etc.)
-    public Reservation bookSeats(UUID userId, UUID timeslotId, List<String> seatIds) {
+    //Returns null if something went wrong (missing timeslot, unavailable seat, etc.)
+    //SYNCHRONIZED for thread safety - prevents double-booking and ensures atomic operation
+    public synchronized Reservation bookSeats(UUID userId, UUID timeslotId, List<String> seatIds) {
         if (userId == null || timeslotId == null || seatIds == null) {
             return null; //Return null if any parameter is null
         }
@@ -189,7 +190,8 @@ public class Database implements IDatabase {
     //4. Mark the reservation status as "CANCELLED"
     //5. Return true if successful, false if reservation not found
     //This lets the seats be booked again by someone else
-    public boolean cancelReservation(UUID reservationId) {
+    //SYNCHRONIZED for thread safety - ensures seats are released atomically
+    public synchronized boolean cancelReservation(UUID reservationId) {
         if (reservationId == null) {
             return false;
         }
@@ -230,7 +232,8 @@ public class Database implements IDatabase {
     //3. Add the new version to our list
     //4. Return the event ID (so the caller knows it was saved)
     //Returns the event ID, or null if event parameter is null
-    public UUID upsertEvent(Event event) {
+    //SYNCHRONIZED for thread safety - prevents lost updates
+    public synchronized UUID upsertEvent(Event event) {
         if (event == null) {
             return null;
         }
@@ -247,7 +250,8 @@ public class Database implements IDatabase {
 
     //upsertSeatingChart() - Adds a new seating chart or updates an existing one
     //Returns the chart ID, or null if chart parameter is null
-    public UUID upsertSeatingChart(SeatingChart chart) {
+    //SYNCHRONIZED for thread safety - prevents concurrent chart modifications
+    public synchronized UUID upsertSeatingChart(SeatingChart chart) {
         if (chart == null) {
             return null;
         }
@@ -263,7 +267,8 @@ public class Database implements IDatabase {
 
     //upsertTimeslot() - Adds a new timeslot or updates an existing one
     //Returns the timeslot ID, or null if timeslot parameter is null
-    public UUID upsertTimeslot(Timeslot timeslot) {
+    //SYNCHRONIZED for thread safety - prevents concurrent timeslot modifications
+    public synchronized UUID upsertTimeslot(Timeslot timeslot) {
         if (timeslot == null) {
             return null;
         }
