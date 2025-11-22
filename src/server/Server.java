@@ -11,7 +11,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Multi-clientserver for the show booking system, which 
+ * Multi-client server for the show booking system, which
  * handles client commands and interacts with the shared Database.
  * @author Srishti Shenoy (shenoy21)
  * @version 2025-11-22
@@ -30,7 +30,9 @@ public class Server implements IServer, Runnable {
         this.database = database;
     }
 
-    /** Start the server */
+    /**
+     * Start the server
+     */
     @Override
     public void start(int port) throws Exception {
         serverSocket = new ServerSocket(port);
@@ -39,7 +41,9 @@ public class Server implements IServer, Runnable {
         System.out.println("[SERVER] Started on port " + port);
     }
 
-    /** Stop the server */
+    /**
+     * Stop the server
+     */
     @Override
     public void stop() throws Exception {
         running = false;
@@ -50,7 +54,9 @@ public class Server implements IServer, Runnable {
         System.out.println("[SERVER] Stopped.");
     }
 
-    /** Main server loop, accepts clients */
+    /**
+     * Main server loop, accepts clients
+     */
     @Override
     public void run() {
         try {
@@ -66,3 +72,4 @@ public class Server implements IServer, Runnable {
             if (running) e.printStackTrace();
         }
     }
+}

@@ -1,7 +1,9 @@
 package server;
 
+import database.Database;
 import java.util.*; 
-import java.io.*; 
+import java.io.*;
+import java.net.*;
 
 /**
  * ClientHandler
@@ -17,7 +19,7 @@ import java.io.*;
  */
 public class ClientHandler implements Runnable {
 
-    private final Database database;
+    private Database database;
     private final Socket socket;
 
     ClientHandler(Socket socket) {
