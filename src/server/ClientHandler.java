@@ -51,7 +51,7 @@ public class ClientHandler implements Runnable {
             switch (command) {
 
                 case "GET_AVAILABLE": {
-                    if (parts.length < 2) return "ERROR Missing timeslotId";
+                    if (parts.length < 2) return "ERROR: Missing timeslot ID";
                     UUID timeslotId = UUID.fromString(parts[1]);
 
                     List<?> seats = database.getAvailableSeats(timeslotId);
@@ -59,32 +59,32 @@ public class ClientHandler implements Runnable {
                 }
 
                 case "BOOK": {
-                    if (parts.length < 4) return "ERROR Missing parameters";
+                    if (parts.length < 4) return "ERROR: Missing parameters";
                     UUID userId = UUID.fromString(parts[1]);
                     UUID timeslotId = UUID.fromString(parts[2]);
                     List<String> seatIds = Arrays.asList(parts[3].split(","));
                     var reservation = database.bookSeats(userId, timeslotId, seatIds);
-                    if (reservation == null) return "ERROR Could not book seats";
+                    if (reservation == null) return "ERROR: Could not book seats";
                     database.save(); // persisting in file i/o
                     return "BOOKED " + reservation.getId();
                 }
 
                 case "CANCEL": {
-                    if (parts.length < 2) return "ERROR Missing reservationId";
+                    if (parts.length < 2) return "ERROR: Missing reservationId";
                     UUID reservationId = UUID.fromString(parts[1]);
 
                     boolean ok = database.cancelReservation(reservationId);
-                    if (!ok) return "ERROR Cannot cancel";
+                    if (!ok) return "ERROR: Cannot cancel";
 
                     database.save();
                     return "CANCELLED";
                 }
 
                 case "EXIT":
-                    return "BYE";
+                    return "Thank you. Bye!";
             }
 
-            return "ERROR Unknown command";
+            return "ERROR: Unknown command";
 
         } catch (Exception e) {
             e.printStackTrace();
