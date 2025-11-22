@@ -16,6 +16,7 @@ import java.util.concurrent.Executors;
  * @author Srishti Shenoy (shenoy21)
  * @version 2025-11-22
  */
+
 public class Server implements IServer, Runnable {
 
     private final Database database;
@@ -49,7 +50,7 @@ public class Server implements IServer, Runnable {
         System.out.println("[SERVER] Stopped.");
     }
 
-    /** Main server loop — accepts clients */
+    /** Main server loop, accepts clients */
     @Override
     public void run() {
         try {
