@@ -2,7 +2,6 @@ package server;
 
 /**
  * ClientHandler
- * <p>
  * Handles one client connection.
  * List of supported commands:
  * GET_AVAILABLE <timeslotId>
@@ -43,9 +42,9 @@ public class ClientHandler implements Runnable {
     private String handleCommand(String msg) {
         try {
             String[] parts = msg.split(" ");
-            String cmd = parts[0].toUpperCase();
+            String command = parts[0].toUpperCase();
 
-            switch (cmd) {
+            switch (command) {
 
                 case "GET_AVAILABLE": {
                     if (parts.length < 2) return "ERROR Missing timeslotId";
@@ -57,16 +56,12 @@ public class ClientHandler implements Runnable {
 
                 case "BOOK": {
                     if (parts.length < 4) return "ERROR Missing parameters";
-
                     UUID userId = UUID.fromString(parts[1]);
                     UUID timeslotId = UUID.fromString(parts[2]);
                     List<String> seatIds = Arrays.asList(parts[3].split(","));
-
                     var reservation = database.bookSeats(userId, timeslotId, seatIds);
                     if (reservation == null) return "ERROR Could not book seats";
-
-                    database.save(); // persist
-
+                    database.save(); // persisting in file i/o
                     return "BOOKED " + reservation.getId();
                 }
 
@@ -83,7 +78,6 @@ public class ClientHandler implements Runnable {
 
                 case "EXIT":
                     return "BYE";
-
             }
 
             return "ERROR Unknown command";
