@@ -560,6 +560,10 @@ Phase 1: Charles C. submitted on Vocareum
 **Tested by:**
 -  
 
+**Relationships:**
+- Used by Client to construct valid text-based commands sent to the server.
+- Provides a single source of truth for command formatting, ensuring the client and server follow the same structure.
+- Encapsulates protocol rules, so changes to command formats require updates in only one place.
 
 ### interfaces/IEvent
 **Functionality:**
@@ -685,6 +689,16 @@ Phase 1: Charles C. submitted on Vocareum
 **Relationships:**
 - Implemented by `services/UserService`
 - Provides login, registration, and token validation
+
+### interfaces/IClient
+**Functionality:**
+- Defines the minimal contract for any client implementation.
+- Abstracts low-level networking details behind four simple operations: `connect`, `send`, `receive`, and `close`.
+- Allows different client implementations (e.g., GUI client later) to reuse the same interface.
+
+**Relationships:**
+- Implemented by `client/Client`
+- Defines the standard communication contract for any client in the system
 
 
 ````
