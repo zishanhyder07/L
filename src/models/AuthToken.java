@@ -20,16 +20,20 @@ public class AuthToken {
     // Token expiration timestamp (3-hour validity)
     private final LocalDateTime expiresAt;
 
+    // Checks for Admin Authorisation, in invoking ServerSide methods.  
+    private final boolean isAdmin; 
+
     /**
      * Creates a token for a specific user.
      * Tokens expire after 3 hours for security.
      *
      * @param userId ID of user logging in
      */
-    public AuthToken(UUID userId) {
+    public AuthToken(UUID userId, boolean isAdmin) {
         this.userId = userId;
         this.token = UUID.randomUUID().toString();
         this.expiresAt = LocalDateTime.now().plusHours(3);
+        this.isAdmin = isAdmin;
     }
 
     /** @return token string */
@@ -37,6 +41,9 @@ public class AuthToken {
 
     /** @return associated user ID */
     public UUID getUserId() { return userId; }
+
+    /** @return true if this token belongs to an admin user */
+    public boolean isAdmin() { return isAdmin; }
 
     /**
      * Checks if the token has expired.
