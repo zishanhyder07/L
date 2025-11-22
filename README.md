@@ -525,6 +525,42 @@ Phase 1: Charles C. submitted on Vocareum
 - Used exclusively by `services/UserService` for credential security
 - Ensures passwords are never stored in plaintext
 
+### client/Client.java
+**Functionality:**
+- Establishes a TCP socket connection to the server (connect(host, port)).
+- Sends text-based protocol commands using send(String message).
+- Listens for and reads server responses (receive() or via run() loop).
+- Runs asynchronously on a separate thread to continuously handle incoming messages.
+- Manages network resources and closes the connection safely.
+
+**Tested by:**
+- 
+- 
+- 
+
+**Relationships:**
+- Client implements `interfaces/IClient` to ensure consistent communication behavior.
+- Client uses `client/ClientProtocol` to generate properly formatted commands.
+- Client communicates exclusively with the server; it stores no data locally.
+- Later GUI client will communicate through this Client and not directly with the database.
+
+### client/ClientProtocol
+
+**Functionality:**
+- Builds standardized text commands that the client sends to the server.
+- Encodes actions such as:
+- `LOGIN user pass`
+- `REGISTER user pass`
+- `GET_SHOWS`
+- `GET_SEATS showId`
+- `RESERVE showId seatId`
+- `ADMIN_CREATE_SHOW name date time chartId`
+- Ensures consistency between client requests and server-side parsing.
+
+**Tested by:**
+-  
+
+
 ### interfaces/IEvent
 **Functionality:**
 - Contract for event/show metadata operations
