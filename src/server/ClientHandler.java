@@ -8,12 +8,14 @@ import java.net.*;
 /**
  * ClientHandler
  * Handles one client connection.
+ * Works in tandem with database class. 
  * List of supported commands:
  * GET_AVAILABLE <timeslotId>
  * BOOK <userId> <timeslotId> <seat1,seat2,...>
  * CANCEL <reservationId>
  * EXIT
  *
+ * 
  * @author Srishti Shenoy (shenoy21)
  * @version 2025-11-22
  */
