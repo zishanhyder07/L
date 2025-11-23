@@ -20,7 +20,7 @@ import java.net.*;
  * @version 2025-11-22
  */
 
-public class ClientHandler implements Runnable {
+public class ClientHandler implements IClientHandler, Runnable {
 
     private Database database;
     private final Socket socket;
