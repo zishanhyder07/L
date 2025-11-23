@@ -17,6 +17,7 @@ import java.net.*;
  * @author Srishti Shenoy (shenoy21)
  * @version 2025-11-22
  */
+
 public class ClientHandler implements Runnable {
 
     private Database database;
@@ -42,9 +43,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    /**
-     * Parses and handles client text commands
-     */
+    // Parses and handles client text commands
     private String handleCommand(String msg) {
         try {
             String[] parts = msg.split(" ");
