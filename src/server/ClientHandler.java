@@ -22,7 +22,7 @@ public class ClientHandler implements Runnable {
     private Database database;
     private final Socket socket;
 
-    ClientHandler(Socket socket) {
+    public ClientHandler(Socket socket) {
         this.socket = socket;
     }
 
