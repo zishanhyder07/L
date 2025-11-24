@@ -11,6 +11,13 @@
 
 ---
 
+## Who submitted which part
+
+Phase 1: Charles C. submitted on Vocareum
+Phase 2: 
+
+---
+
 ## Project Overview
 
 We decided to go with Option 2 in the Project Handout. Thus, this project implements a comprehensive theater booking system for Purdue's Loeb Playhouse. The system supports event management, seat reservation, pricing, user authentication, and persistence across application restarts among other features.
@@ -105,8 +112,7 @@ See test failure details in your IDE or console output for specific issues to ad
 
 ## Class Documentation
 
-### database/Database
-by Charles. 
+### database/Database 
 
 **Functionality:**
 - Central in-memory store for `Event`, `Timeslot`, `SeatingChart`, and `Reservation` entities (ArrayList-based)
@@ -126,7 +132,6 @@ by Charles.
 - Consults `PricingRule` objects for dynamic pricing logic
 
 ### database/FilePersistence
-by Srishti. 
 
 **Functionality:**
 - Low-level disk I/O: serialize/deserialize data to a file
@@ -525,7 +530,6 @@ by Srishti.
 - Ensures passwords are never stored in plaintext
 
 ### client/Client.java
-by Sneha. 
 
 **Functionality:**
 - Establishes a TCP socket connection to the server (connect(host, port)).
@@ -546,7 +550,6 @@ by Sneha.
 - Later GUI client will communicate through this Client and not directly with the database.
 
 ### client/ClientProtocol
-by Sneha. 
 
 **Functionality:**
 - Builds standardized text commands that the client sends to the server.
@@ -563,7 +566,6 @@ by Sneha.
 -  
 
 ### server/Server
-by Srishti. 
 
 **Functionality:**
 - Allows multiple clients to connect to a server on many threads and individually begin to execute commands regarding booking system.
@@ -577,7 +579,6 @@ by Srishti.
 - Works in tandem with ClientHandler to execute commands once connection has been made. 
 
 ### server/ClientHandler
-by Srishti. 
 
 **Functionality:**
 - Executes standardized text commands that the client sends to the server by parsing the imputed strings and proceeding to interpret valid commands. 
@@ -723,7 +724,6 @@ by Srishti.
 - Provides login, registration, and token validation
 
 ### interfaces/IClient
-by Sneha. 
 
 **Functionality:**
 - Defines the minimal contract for any client implementation.
@@ -735,7 +735,6 @@ by Sneha.
 - Defines the standard communication contract for any client in the system
 
 - ### interfaces/IClientHandler
-- by Srishti.
 - 
 **Functionality:**
 -Interface for class which interprets and executes the commands of each individual client. 
@@ -745,7 +744,6 @@ by Sneha.
 - Implemented by `server/ClientHandler`
 
 - ### interfaces/IServer
-- by Srishti.
 - 
 **Functionality:**
 - Defines the minimal contract for any server implementation.
