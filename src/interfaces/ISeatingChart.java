@@ -9,11 +9,10 @@ import java.util.*;
  * Defines operations for a seating chart representing a 2D grid of seats.
  * Supports seat lookup, availability queries, and chart metadata.
  *
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version  Nov 10 2025
  */
 
 public interface ISeatingChart {

@@ -1,11 +1,10 @@
 package interfaces;
+
 import models.*;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
-import models.*;
-import java.util.*;
-import java.io.IOException;
 
 /**
  * IDatabase Interface
@@ -14,11 +13,10 @@ import java.io.IOException;
  * Includes methods for saving/loading data, seat management, and
  * event/timeslot/chart CRUD.
  *
- * @author Charles C (chin134), Srishti Shenoy (shenoy21)
+ * @author Charles C (chin134), Srishti Shenoy (shenoy21), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public interface IDatabase {

@@ -11,9 +11,11 @@ import java.util.UUID;
  *
  * @author Ish Balaji
  *
+ * @version November 10, 2025
+ *
  */
 
- public class Show {
+public class Show {
     private final Event event; //parent event for the show
     private final LocalDate showDate; //date that this show occurs
     private final LocalTime showTime;  //time that this show occurs

@@ -14,12 +14,14 @@ import java.util.Map;
  * Implements the IPricingScheme interface.
  *
  * @author Ish Balaji
- * @date Nov 10 2025
+ *
+ * @version Nov 10 2025
  */
 
 public class PricingScheme implements IPricingScheme {
 
-    private Map<String, BigDecimal> categoryPrices = new HashMap<>(); //mapping seat categories to their corresponding prices
+    //mapping seat categories to their corresponding prices
+    private Map<String, BigDecimal> categoryPrices = new HashMap<>();
 
     /**
      * Sets the price for a specific seat category.

@@ -9,11 +9,10 @@ import java.util.*;
  * Represents a scheduled showing of an event with a specific date, time, and
  * seating chart.
  *
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version  Nov 10 2025
  */
 
 public interface ITimeslot {

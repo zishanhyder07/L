@@ -1,9 +1,9 @@
 package interfaces;
 
-import models.*;
-import java.math.*;
-import java.util.*;
-import java.time.*;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
 
 /**
  * IReservation Interface
@@ -11,11 +11,10 @@ import java.time.*;
  * Represents a booking record with seats, pricing, and status tracking.
  * Provides defensive access to reservation details.
  *
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public interface IReservation {

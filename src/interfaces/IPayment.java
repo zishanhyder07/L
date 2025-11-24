@@ -4,6 +4,10 @@ import models.*;
 
 /**
  * Interface for simulating or processing payments.
+ *
+ * @author Zishan Hyder
+ *
+ * @version November 10, 2025
  */
 public interface IPayment {
 

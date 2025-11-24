@@ -11,11 +11,10 @@ import java.util.UUID;
  *
  * Records a payment related to a reservation without external gateway details.
  * 
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public class PaymentRecord implements Serializable, IPaymentRecord {

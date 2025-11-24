@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  * - Setting and retrieving prices for seat categories
  * - Default behavior when no price is set for a category
  *
- * author Ish Balaji
+ * @author Ish Balaji
  * @version Nov 10 2025
  */
 class PricingSchemeTest {

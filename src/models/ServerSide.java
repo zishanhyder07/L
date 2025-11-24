@@ -15,6 +15,8 @@ import java.util.*;
  * - Setting variable pricing rules
  *
  * @author Ish Balaji
+ *
+ * @version November 14, 2025
  */
 
 public class ServerSide implements IServerSide {
@@ -33,9 +35,9 @@ public class ServerSide implements IServerSide {
      * @param seatingChartId ID of the seating chart to use (not currently used)
      */
     @Override
-    public void createShow(String name, LocalDate date, LocalTime time, int seatingChartId) {
+    public void createShow(String name, LocalDate date, LocalTime time, UUID seatingChartId) {
         // Create a simple Event object for this show
-        Event event = new Event(UUID.randomUUID(), name, "", date, date);
+        Event event = new Event(UUID.randomUUID(), name, "", date, time);
 
         // Create a Show with the event, date, and time
         Show show = new Show(event, date, time);
@@ -87,7 +89,7 @@ public class ServerSide implements IServerSide {
 
     /**
      * Sets variable pricing rules for a show.
-     * Currently a placeholder; TODO: apply rules from the input map.
+     * Currently, a placeholder;
      *
      * @param showId ID of the show
      * @param rules  Map of pricing rules (category -> price or other)
@@ -97,7 +99,6 @@ public class ServerSide implements IServerSide {
         Show show = shows.get(showId);
         if (show != null) {
             PricingScheme scheme = new PricingScheme();
-            // TODO: apply rules from map to scheme
             // show.setPricingScheme(scheme); // if Show had pricing support
         }
     }
