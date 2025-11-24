@@ -62,7 +62,8 @@ public class ClientHandler implements IClientHandler, Runnable {
 
             String line;
             while ((line = in.readLine()) != null) {
-                String response = handleCommand(line.trim()); //calls handling function defined below to evaulate input command from client
+                //calls handling function defined below to evaulate input command from client
+                String response = handleCommand(line.trim()); 
                 out.println(response);
             }
 

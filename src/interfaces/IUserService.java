@@ -37,17 +37,17 @@ public interface IUserService {
     /**
      * Deletes a user account permanently.
      *
-     * @param UserID the user's ID
+     * @param userID the user's ID
      */
 
-    void deleteAccount(int UserID);
+    void deleteAccount(int userID);
 
     /**
      * Retrieves user details by ID.
      *
-     * @param UserID the user’s ID
+     * @param userID the user’s ID
      * @return the user object, or null if not found
      */
 
-    User getUser(int UserID);
+    User getUser(int userID);
 }
