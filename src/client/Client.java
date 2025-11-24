@@ -3,6 +3,7 @@ package client;
 import interfaces.IClient;
 
 import java.io.*;
+import java.util.*;
 import java.net.Socket;
 
 /**
@@ -61,4 +62,48 @@ public class Client implements IClient, Runnable {
             System.out.println("Connection closed.");
         }
     }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        String host = "localhost";
+        int port = 5555;
+
+        try {
+            System.out.println("[CLIENT] Connecting to server at " + host + ":" + port + "...");
+
+            Client client = new Client();
+            client.connect(host, port);
+
+            // Start background listener
+            Thread listener = new Thread(client);
+            listener.start();
+
+            System.out.println("[CLIENT] Connected.");
+            System.out.println("Type commands to send to server. Type EXIT to quit.\n");
+
+            while (true) {
+                System.out.print("> ");
+                String input = scanner.nextLine().trim();
+
+                if (input.equalsIgnoreCase("EXIT")) {
+                    client.send("EXIT");
+                    break;
+                }
+
+                client.send(input);
+            }
+
+            System.out.println("[CLIENT] Closing connection...");
+            client.close();
+
+        } catch (Exception e) {
+            System.err.println("[CLIENT] Error: " + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            scanner.close();
+        }
+        System.out.println("[CLIENT] Client shut down.");
+    }
 }
+
