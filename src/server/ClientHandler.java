@@ -8,16 +8,19 @@ import java.net.*;
 /**
  * ClientHandler
  * Handles one client connection.
+ * Works in tandem with database class. 
  * List of supported commands:
  * GET_AVAILABLE <timeslotId>
  * BOOK <userId> <timeslotId> <seat1,seat2,...>
  * CANCEL <reservationId>
  * EXIT
  *
+ * 
  * @author Srishti Shenoy (shenoy21)
  * @version 2025-11-22
  */
-public class ClientHandler implements Runnable {
+
+public class ClientHandler implements IClientHandler, Runnable {
 
     private Database database;
     private final Socket socket;
@@ -42,9 +45,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    /**
-     * Parses and handles client text commands
-     */
+    // Parses and handles client text commands
     private String handleCommand(String msg) {
         try {
             String[] parts = msg.split(" ");

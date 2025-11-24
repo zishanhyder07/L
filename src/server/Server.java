@@ -30,9 +30,7 @@ public class Server implements IServer, Runnable {
         this.database = database;
     }
 
-    /**
-     * Start the server
-     */
+    // start the server
     @Override
     public void start(int port) throws Exception {
         serverSocket = new ServerSocket(port);
@@ -41,9 +39,7 @@ public class Server implements IServer, Runnable {
         System.out.println("[SERVER] Started on port " + port);
     }
 
-    /**
-     * Stop the server
-     */
+    // stops the server 
     @Override
     public void stop() throws Exception {
         running = false;
@@ -54,9 +50,7 @@ public class Server implements IServer, Runnable {
         System.out.println("[SERVER] Stopped.");
     }
 
-    /**
-     * Main server loop, accepts clients
-     */
+    // Main server loop, accepts clients
     @Override
     public void run() {
         try {
