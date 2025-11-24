@@ -54,7 +54,7 @@ public class ClientHandler implements IClientHandler, Runnable {
 
     // Parses and handles client text commands
     @Override
-    private String handleCommand(String msg) {
+    public String handleCommand(String msg) {
         try {
             String[] parts = msg.split(" ");
             String command = parts[0].toUpperCase();
