@@ -31,7 +31,7 @@ public class ShowTest {
                 "Phantom of the Opera",
                 "Classic Broadway production",
                 LocalDate.of(2025, 1, 1),
-                LocalTime.NOON
+                LocalTime.of(20, 0)
         );
     }
 

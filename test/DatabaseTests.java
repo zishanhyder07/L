@@ -88,7 +88,7 @@ public class DatabaseTests {
         Timeslot t = new Timeslot(UUID.randomUUID(), eventId, LocalDate.now(), LocalTime.NOON, 120, chartId);
         assertEquals(e.getId(), t.getEventId());
     }
-
+    
     //Tests the bookSeats core function
     @Test
     public void testDatabaseBookSeats() {

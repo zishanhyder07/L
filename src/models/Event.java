@@ -22,7 +22,7 @@ public class Event implements Serializable, IEvent {
     private UUID id; // Unique ID for this event
     private String name; // Event name (shown to users)
     private String description; // Short description for listings
-    private LocalDate date; // Start date
+    private LocalDate date; // Date of the event
     private LocalTime time; // Time of the event
 
     //Empty constructor
@@ -68,22 +68,22 @@ public class Event implements Serializable, IEvent {
         this.description = description;
     }
 
-    // Get start date
+    // Get date
     public LocalDate getDate() {
         return date;
     }
 
-    // Set start date
+    // Set date
     public void setDate(LocalDate date) {
         this.date = date;
     }
 
-    // Get end date
+    // Get time
     public LocalTime getTime() {
         return time;
     }
 
-    // Set end date
+    // Set time
     public void setTime(LocalTime time) {
         this.time = time;
     }
