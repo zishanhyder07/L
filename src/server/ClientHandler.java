@@ -143,6 +143,10 @@ public class ClientHandler implements IClientHandler, Runnable {
                     return "SUCCESSFULLY REGISTERED USER"; 
                 }
 
+                case "EXIT": {
+                    return "GOODBYE";
+                }
+
                 default: 
                 return "ERROR: Unknown command";
             }
