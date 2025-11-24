@@ -10,11 +10,10 @@ import java.util.*;
  * Represents a payment transaction linked to a reservation.
  * Tracks payment method, status, and amount.
  *
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version  Nov 10 2025
  */
 
 public interface IPaymentRecord {

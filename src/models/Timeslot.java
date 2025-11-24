@@ -12,11 +12,10 @@ import java.util.UUID;
  *
  * Represents a scheduled date and time for an event with a seating chart.
  * 
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public class Timeslot implements Serializable, ITimeslot {

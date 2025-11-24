@@ -15,11 +15,11 @@ import interfaces.ISeatIdentifier;
  *     String category = seat.getCategory(); // "STANDARD"
 
  * @author Ish Balaji
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 public class SeatIdentifier implements ISeatIdentifier {
 
-    private String seatId;//unique seat idenifier (number + letter, ex A12)
+    private String seatId; //unique seat identifier (number + letter, ex A12)
     private String category; //category of seat (eg. premium, standard)
 
     /**

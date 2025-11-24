@@ -8,11 +8,10 @@ import java.util.*;
  *
  * Represents a show or performance event spanning a date range.
  *
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public interface IEvent {

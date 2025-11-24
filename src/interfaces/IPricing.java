@@ -6,6 +6,10 @@ import java.util.List;
 
 /**
  * Interface for computing prices and managing variable pricing schemes.
+ *
+ * @author zishanhyder
+ *
+ * @version November 10, 2025
  */
 public interface IPricing {
 

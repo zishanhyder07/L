@@ -6,11 +6,10 @@ package interfaces;
  * Interface defining seat information and operations for managing
  * individual seats in a seating chart.
  *
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 public interface ISeat {
     String getId();

@@ -7,6 +7,8 @@ import java.math.BigDecimal;
  * Useful for tiered or category-based pricing models (e.g., seat classes).
  *
  * @author Ish Balaji
+ *
+ * @version November 10, 2025
  */
 
 

@@ -11,11 +11,10 @@ import java.util.*;
  *
  * Represents a booking made by a user for a timeslot and specific seats.
  * 
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public class Reservation implements Serializable, IReservation {

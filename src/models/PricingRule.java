@@ -11,11 +11,10 @@ import java.util.UUID;
  * Defines a base price for a given seat category; dynamic rules can extend this
  * later.
  * 
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public class PricingRule implements Serializable, IPricingRule {

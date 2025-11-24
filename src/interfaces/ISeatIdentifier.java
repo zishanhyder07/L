@@ -5,6 +5,8 @@ package interfaces;
  * including its unique seat ID and category.
  *
  * @author Ish Balaji
+ *
+ * @version November 10, 2025
  */
 
 public interface ISeatIdentifier {

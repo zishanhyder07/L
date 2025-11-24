@@ -11,12 +11,15 @@ import java.util.*;
  * different prices for the same seat categories.
  *
  * @author Ish Balaji
+ *
+ * @version November 10, 2025
  */
 
 public class Pricing implements IPricing {
 
     // Store pricing schemes per show
-    private Map<Integer, PricingScheme> schemes = new HashMap<>(); // Maps show ID to custom pricing scheme for that show
+    // Maps show ID to custom pricing scheme for that show
+    private Map<Integer, PricingScheme> schemes = new HashMap<>();
 
     /**
      * Calculates the total price for a set of seats at a show

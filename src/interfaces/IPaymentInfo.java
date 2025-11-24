@@ -7,6 +7,8 @@ import java.math.BigDecimal;
  * the amount and the method used to process it.
  *
  * @author Ish Balaji
+ *
+ * @version November 10, 2025
  */
 public interface IPaymentInfo {
 

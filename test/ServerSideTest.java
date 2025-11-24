@@ -74,7 +74,8 @@ public class ServerSideTest {
         ServerSide server = new ServerSide();
         server.createShow("Hamilton", LocalDate.now(), LocalTime.NOON, 1);
 
-        SeatingChart chart = new SeatingChart(UUID.randomUUID(), "GRID", 2, 3, "Test Chart"); // rows A & B, 3 seats each
+        SeatingChart chart =
+                new SeatingChart(UUID.randomUUID(), "GRID", 2, 3, "Test Chart"); // rows A & B, 3 seats each
         server.setSeatingArrangement(1, chart);
 
         server.lockOutSection(1, "A"); // Lock row A

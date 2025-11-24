@@ -11,5 +11,6 @@ package interfaces;
  * @version 2025-11-23
  */
 public interface IClientHandler extends Runnable {
-  String handleCommand(String msg); //parses and executes imputed command from client. 
+
+    String handleCommand(String msg); //parses and executes imputed command from client.
 }
