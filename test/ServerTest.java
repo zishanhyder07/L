@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Test suite for Server class
- * @author Srishti Shenoy (shenoy21)
+ * @author Srishti Shenoy (shenoy21), Charles Chin
  * @version 2025-11-23
  */
 class ServerTest {
@@ -40,6 +40,7 @@ class ServerTest {
                 server.stop();
             }
         } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
