@@ -86,13 +86,13 @@ public class ClientHandler implements IClientHandler, Runnable {
                     String name = parts[1];
                     LocalDate date = LocalDate.parse(parts[2]);
                     LocalTime time = LocalTime.parse(parts[3]);
-                    UUID chartID = UUID.fromString(parts[4]);
+                    int chartID = Integer.parseInt(parts[4]);
                     serverside.createShow(name, date, time, chartID);
                     return "SHOW CREATED SUCCESSFULLY"; 
                 }
 
                 case "GET_SHOWS": {
-                    return database.getAllEvents();
+                    return "SHOWS " + database.getAllEvents().size();
                 }
 
                 case "GET_SEATS": {
@@ -145,7 +145,7 @@ public class ClientHandler implements IClientHandler, Runnable {
 
                 default: 
                 return "ERROR: Unknown command";
-
+            }
         } catch (Exception e) {
             e.printStackTrace();
             return "ERROR " + e.getMessage();

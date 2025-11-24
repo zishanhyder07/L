@@ -4,7 +4,6 @@ import models.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Map;
-import java.util.UUID;
 /**
  * Interface for administrative server-side management.
  *
@@ -14,7 +13,7 @@ import java.util.UUID;
  */
 public interface IServerSide {
 
-    void createShow(String name, LocalDate date, LocalTime time, UUID seatingChartId);
+    void createShow(String name, LocalDate date, LocalTime time, int seatingChartId);
 
     void setSeatingArrangement(int showId, SeatingChart chart);
 
