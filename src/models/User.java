@@ -1,5 +1,6 @@
 package models;
 
+import interfaces.IUser;
 import java.io.Serializable;
 import java.util.UUID;
 
@@ -10,7 +11,7 @@ import java.util.UUID;
  * @author Sneha Manjunath (manjun12)
  * @version 2025-11-08
  */
-public class User implements Serializable {
+public class User implements IUser, Serializable {
 
     // Unique identifier for each user
     private final UUID id;
