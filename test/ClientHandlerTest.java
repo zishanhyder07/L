@@ -1,5 +1,9 @@
 import org.junit.jupiter.api.Test;
 import server.ClientHandler;
+import database.Database;
+import models.ServerSide;
+import services.UserService;
+import models.AuthToken;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -12,6 +16,18 @@ import static org.junit.jupiter.api.Assertions.*;
  * @version November 23, 2025
  */
 class ClientHandlerTest {
+
+    /**
+     * Create a test ClientHandler with mock dependencies
+     */
+    private ClientHandler createTestHandler() {
+        Database mockDb = new Database("test.dat");
+        ServerSide mockServerSide = new ServerSide();
+        UserService mockUserService = new UserService();
+        AuthToken mockToken = new AuthToken(java.util.UUID.randomUUID(), false);
+        
+        return new ClientHandler(null, mockDb, mockServerSide, mockUserService, mockToken);
+    }
 
     /**
      * Test helper - uses reflection to call private handleCommand method
@@ -29,70 +45,70 @@ class ClientHandlerTest {
 
     @Test
     void testExitCommand() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "EXIT");
         assertEquals("Thank you. Bye!", response);
     }
 
     @Test
     void testExitCommandLowercase() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "exit");
         assertEquals("Thank you. Bye!", response);
     }
 
     @Test
     void testUnknownCommand() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "INVALID");
         assertEquals("ERROR: Unknown command", response);
     }
 
     @Test
     void testGetAvailableMissingParameter() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "GET_AVAILABLE");
         assertEquals("ERROR: Missing timeslot ID", response);
     }
 
     @Test
     void testGetAvailableInvalidUUID() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "GET_AVAILABLE not-a-uuid");
         assertTrue(response.startsWith("ERROR"));
     }
 
     @Test
     void testBookMissingParameters() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "BOOK");
         assertEquals("ERROR: Missing parameters", response);
     }
 
     @Test
     void testBookPartialParameters() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "BOOK 123");
         assertEquals("ERROR: Missing parameters", response);
     }
 
     @Test
     void testCancelMissingParameter() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "CANCEL");
         assertEquals("ERROR: Missing reservationId", response);
     }
 
     @Test
     void testCancelInvalidUUID() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "CANCEL invalid-uuid");
         assertTrue(response.startsWith("ERROR"));
     }
 
     @Test
     void testCommandIsCaseInsensitive() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
 
         String response1 = callHandleCommand(handler, "EXIT");
         String response2 = callHandleCommand(handler, "exit");
@@ -104,14 +120,14 @@ class ClientHandlerTest {
 
     @Test
     void testEmptyCommand() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "");
         assertEquals("ERROR: Unknown command", response);
     }
 
     @Test
     void testWhitespaceCommand() {
-        ClientHandler handler = new ClientHandler(null);
+        ClientHandler handler = createTestHandler();
         String response = callHandleCommand(handler, "   ");
         assertEquals("ERROR: Unknown command", response);
     }

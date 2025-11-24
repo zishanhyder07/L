@@ -109,11 +109,16 @@ See test failure details in your IDE or console output for specific issues to ad
 
 ---
 
+## Who submitted which part
+
+Phase 1: Charles C. submitted on Vocareum
+Phase 2:  submitted on Vocareum
+
+---
 
 ## Class Documentation
 
-### database/Database 
-
+### database/Database
 **Functionality:**
 - Central in-memory store for `Event`, `Timeslot`, `SeatingChart`, and `Reservation` entities (ArrayList-based)
 - Booking (`bookSeats`), cancellation (`cancelReservation`), availability query (`getAvailableSeats`)
@@ -595,8 +600,9 @@ See test failure details in your IDE or console output for specific issues to ad
 -  
 
 **Relationships:**
-- Used by Server side as actual base from which commands are executed. 
-- Works with ClientProtocol to recieve command strings and interpret them. 
+- Used by Client to construct valid text-based commands sent to the server.
+- Provides a single source of truth for command formatting, ensuring the client and server follow the same structure.
+- Encapsulates protocol rules, so changes to command formats require updates in only one place.
 
 ### interfaces/IEvent
 **Functionality:**
@@ -724,6 +730,7 @@ See test failure details in your IDE or console output for specific issues to ad
 - Provides login, registration, and token validation
 
 ### interfaces/IClient
+*Author: Sneha Manjunath (manjun12)*
 
 **Functionality:**
 - Defines the minimal contract for any client implementation.
@@ -734,28 +741,25 @@ See test failure details in your IDE or console output for specific issues to ad
 - Implemented by `client/Client`
 - Defines the standard communication contract for any client in the system
 
-- ### interfaces/IClientHandler
-- 
+### interfaces/IClientHandler
+*Author: Srishti Shenoy (shenoy21)*
+
 **Functionality:**
--Interface for class which interprets and executes the commands of each individual client. 
-- Accepts commands generated on the client side by ClientProtocol.java.
-- 
+- Interface for class which interprets and executes the commands of each individual client
+- Accepts commands generated on the client side by ClientProtocol.java
+
 **Relationships:**
 - Implemented by `server/ClientHandler`
 
-- ### interfaces/IServer
-- 
+### interfaces/IServer
+*Author: Srishti Shenoy (shenoy21)*
+
 **Functionality:**
-- Defines the minimal contract for any server implementation.
-- Server-Client network I/O (TCP standard) is abstracted and predicted through this interface (for the server end).
-- Allows for a server to be built which supports multiple clients and is thread-safe!
+- Defines the minimal contract for any server implementation
+- Server-Client network I/O (TCP standard) is abstracted through this interface for the server end
+- Allows for a server to be built which supports multiple clients and is thread-safe
 
 **Relationships:**
 - Implemented by `server/Server`
 - Defines the standard communication contract for any server in the system
-
-
-
-
-````
 
