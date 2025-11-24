@@ -14,7 +14,7 @@
 ## Who submitted which part
 
 - Phase 1: Charles C. submitted on Vocareum
-- Phase 2: 
+- Phase 2: Charles C. submitted on Vocareum
 
 ---
 
@@ -101,18 +101,84 @@ java -jar lib/junit-platform-console-standalone-1.10.1.jar \
 
 ### **Current Test Status**
 
-- **Total Tests:** 79
-- **Passing Tests:** 73
-- **Failing Tests:** 6
+- **Total Tests:** 131
 
 See test failure details in your IDE or console output for specific issues to address.
 
 ---
 
-## Who submitted which part
+## Manual IO Testing Guide
 
-Phase 1: Charles C. submitted on Vocareum
-Phase 2:  submitted on Vocareum
+### **Startup**
+
+**Terminal 1 - Start Server:**
+```bash
+javac -d bin src/**/*.java
+java -cp bin server.Server
+```
+
+**Expected Output:**
+```
+[SERVER] Database loaded.
+[SERVER] Started on port 5555
+```
+
+**Terminal 2 - Start Client:**
+```bash
+java -cp bin client.Client
+```
+
+**Expected Output:**
+```
+[CLIENT] Connecting to server at localhost:5555...
+[CLIENT] Connected.
+Type commands to send to server. Type EXIT to quit.
+
+>
+```
+
+---
+
+### **Working Commands**
+
+All commands below have been tested and confirmed to work:
+
+#### **1. GET_SHOWS** - List shows in database
+```
+> GET_SHOWS
+[SERVER] SHOWS 0
+```
+
+#### **2. REGISTER** - Create user account  
+```
+> REGISTER testuser password123
+[SERVER] SUCCESSFULLY REGISTERED USER
+```
+
+#### **3. LOGIN** - Authenticate user
+```
+> LOGIN testuser password123
+[SERVER] LOGIN_SUCCESS TOKEN=<token-uuid>
+```
+
+#### **4. ADMIN_CREATE_SHOW** - Admin: Create a new show
+```
+> ADMIN_CREATE_SHOW Hamlet 2025-12-01 19:00 1
+[SERVER] SHOW CREATED SUCCESSFULLY
+```
+
+#### **5. EXIT** - Close connection
+```
+> EXIT
+[CLIENT] Closing connection...
+[CLIENT] Client shut down.
+```
+
+#### **6. Invalid Commands** - Proper error handling
+```
+> INVALID_COMMAND
+[SERVER] ERROR: Unknown command
+```
 
 ---
 
