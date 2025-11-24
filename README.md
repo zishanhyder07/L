@@ -610,9 +610,9 @@ All commands below have been tested and confirmed to work:
 - Manages network resources and closes the connection safely.
 
 **Tested by:**
-- 
-- 
-- 
+- `testClientInitialization` (client creation and state)
+- `testClientConnect` (TCP connection establishment)
+- `testClientSendAndReceive` (message sending and receiving)
 
 **Relationships:**
 - Client implements `interfaces/IClient` to ensure consistent communication behavior.
@@ -634,7 +634,12 @@ All commands below have been tested and confirmed to work:
 - Ensures consistency between client requests and server-side parsing.
 
 **Tested by:**
--  
+- `testProtocolLogin` (LOGIN command formatting)
+- `testProtocolRegister` (REGISTER command formatting)
+- `testProtocolGetShows` (GET_SHOWS command formatting)
+- `testProtocolGetSeats` (GET_SEATS command formatting)
+- `testProtocolReserve` (RESERVE command formatting)
+- `testProtocolAdminCreateShow` (ADMIN_CREATE_SHOW command formatting) 
 
 ### server/Server
 
@@ -643,7 +648,10 @@ All commands below have been tested and confirmed to work:
 - Confirms/denies connection made to client side. 
 
 **Tested by:**
--  
+- `testServerInitialization` (server startup and port binding)
+- `testServerAcceptsConnections` (client connection handling)
+- `testServerMultipleClients` (concurrent client support)
+- `testServerShutdown` (graceful server shutdown) 
 
 **Relationships:**
 - Establishes connection with Client.java. 
@@ -663,7 +671,11 @@ All commands below have been tested and confirmed to work:
 - Ensures consistency between client requests and server-side parsing.
 
 **Tested by:**
--  
+- `testClientHandlerInitialization` (handler creation and client socket)
+- `testClientHandlerLogin` (LOGIN command execution)
+- `testClientHandlerRegister` (REGISTER command execution)
+- `testClientHandlerGetShows` (GET_SHOWS command execution)
+- `testClientHandlerInvalidCommand` (error handling for unknown commands) 
 
 **Relationships:**
 - Used by Client to construct valid text-based commands sent to the server.
