@@ -4,13 +4,10 @@ import database.Database;
 import models.ServerSide;
 import services.UserService;
 import interfaces.IServer;
-import services.UserService;
-import models.ServerSide;
+import server.ClientHandler;
 
-import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -81,9 +78,9 @@ public class Server implements IServer, Runnable {
 
     public static void main(String[] args) {
         try {
-            Database db = new Database();
+            Database db = new Database("database.dat");
             UserService userService = new UserService();
-            ServerSide serverSide = new ServerSide(db);
+            ServerSide serverSide = new ServerSide();
 
             Server server = new Server(db, serverSide, userService);
             server.start(5555);
@@ -92,5 +89,4 @@ public class Server implements IServer, Runnable {
             e.printStackTrace();
         }
     }
-}
 }
