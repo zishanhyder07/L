@@ -31,7 +31,7 @@ public class ShowTest {
                 "Phantom of the Opera",
                 "Classic Broadway production",
                 LocalDate.of(2025, 1, 1),
-                LocalDate.of(2025, 12, 31)
+                LocalTime.of(20, 0)
         );
     }
 
@@ -57,8 +57,8 @@ public class ShowTest {
         assertEquals(event.getId(), show.getEventId());
         assertEquals(event.getName(), show.getEventName());
         assertEquals(event.getDescription(), show.getEventDescription());
-        assertEquals(event.getStartDate(), show.getEventStartDate());
-        assertEquals(event.getEndDate(), show.getEventEndDate());
+        assertEquals(event.getDate(), show.getEventDate());
+        assertEquals(event.getTime(), show.getEventTime());
     }
 
     @Test
