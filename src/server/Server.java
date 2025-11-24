@@ -2,6 +2,8 @@ package server;
 
 import database.Database;
 import interfaces.IServer;
+import services.UserService;
+import models.ServerSide;
 
 import java.io.*;
 import java.net.ServerSocket;
@@ -12,7 +14,7 @@ import java.util.concurrent.Executors;
 
 /**
  * Multi-client server for the show booking system, which
- * handles client commands and interacts with the shared Database.
+ * accepts client connections and assigns each to a ClientHandler thread.
  * @author Srishti Shenoy (shenoy21)
  * @version 2025-11-22
  */
@@ -20,14 +22,19 @@ import java.util.concurrent.Executors;
 public class Server implements IServer, Runnable {
 
     private final Database database;
+    private final ServerSide serverSide;
+    private final UserService userService;
+    
     private ServerSocket serverSocket;
     private volatile boolean running = false;
 
     // Handles multiple clients efficiently
     private final ExecutorService clientPool = Executors.newCachedThreadPool();
 
-    public Server(Database database) {
+    public Server(Database database, ServerSide serverSide, UserService userService) {
         this.database = database;
+        this.serverSide = serverSide;
+        this.userService = userService;
     }
 
     // start the server
@@ -59,11 +66,30 @@ public class Server implements IServer, Runnable {
 
             while (running) {
                 Socket clientSocket = serverSocket.accept();
-                clientPool.submit(new ClientHandler(clientSocket));
+                clientPool.submit(new ClientHandler(clientSocket, database, serverSide, userService));
                 System.out.println("[SERVER] Client connected.");
             }
         } catch (Exception e) {
-            if (running) e.printStackTrace();
+            if (running) {
+                e.printStackTrace();
+            } else {
+                System.out.println("[SERVER] Shutdown detected.");
+            }                
         }
     }
+
+    public static void main(String[] args) {
+        try {
+            Database db = new Database();
+            UserService userService = new UserService();
+            ServerSide serverSide = new ServerSide(db);
+
+            Server server = new Server(db, serverSide, userService);
+            server.start(5555);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
 }
