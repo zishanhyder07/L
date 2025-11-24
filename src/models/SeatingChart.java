@@ -9,11 +9,10 @@ import java.util.*;
  *
  * Represents a collection of seats in a 2D grid layout.
  * 
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public class SeatingChart implements Serializable, ISeatingChart {

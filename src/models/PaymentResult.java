@@ -11,7 +11,8 @@ import interfaces.IPaymentResult;
  * Implements the IPaymentResult interface.
  *
  * @author Ish Balaji
- * @date Nov 10 2025
+ *
+ * @version November 10, 2025
  */
 
 public class PaymentResult implements IPaymentResult {
