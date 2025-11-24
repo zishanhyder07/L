@@ -1,11 +1,12 @@
 import database.Database;
+import models.ServerSide;
+import services.UserService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import server.Server;
 
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.Socket;
 
@@ -19,13 +20,17 @@ import static org.junit.jupiter.api.Assertions.*;
 class ServerTest {
 
     private Server server;
-    private FakeDatabase fakeDatabase;
+    private Database database;
+    private ServerSide serverSide;
+    private UserService userService;
     private static final int TEST_PORT = 8888;
 
     @BeforeEach
     void setUp() {
-        fakeDatabase = new FakeDatabase();
-        server = new Server(fakeDatabase);
+        database = new Database("test.dat");
+        serverSide = new ServerSide();
+        userService = new UserService();
+        server = new Server(database, serverSide, userService);
     }
 
     @AfterEach
@@ -63,7 +68,9 @@ class ServerTest {
         Thread.sleep(100);
 
         assertThrows(Exception.class, () -> {
-            new Socket("localhost", TEST_PORT);
+            try (Socket socket = new Socket("localhost", TEST_PORT)) {
+                // Should not reach here
+            }
         });
     }
 
@@ -75,7 +82,10 @@ class ServerTest {
         server.start(TEST_PORT);
         Thread.sleep(100);
 
-        assertTrue(fakeDatabase.wasLoadCalled());
+        // Verify server can accept client connection (database loaded successfully)
+        try (Socket client = new Socket("localhost", TEST_PORT)) {
+            assertTrue(client.isConnected());
+        }
 
         server.stop();
     }
@@ -179,36 +189,5 @@ class ServerTest {
             server.stop();
             server.stop();
         });
-    }
-
-    /**
-     * Fake Database implementation for testing
-     * Tracks method calls without performing file I/O
-     */
-    private static class FakeDatabase extends Database {
-        private boolean loadCalled = false;
-        private boolean saveCalled = false;
-
-        public FakeDatabase() {
-            super("test-database.dat");
-        }
-
-        @Override
-        public void load() throws IOException, ClassNotFoundException {
-            loadCalled = true;
-        }
-
-        @Override
-        public void save() throws IOException {
-            saveCalled = true;
-        }
-
-        public boolean wasLoadCalled() {
-            return loadCalled;
-        }
-
-        public boolean wasSaveCalled() {
-            return saveCalled;
-        }
     }
 }

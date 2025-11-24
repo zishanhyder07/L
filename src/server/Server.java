@@ -1,6 +1,8 @@
 package server;
 
 import database.Database;
+import models.ServerSide;
+import services.UserService;
 import interfaces.IServer;
 
 import java.io.*;
@@ -20,14 +22,18 @@ import java.util.concurrent.Executors;
 public class Server implements IServer, Runnable {
 
     private final Database database;
+    private final ServerSide serverSide;
+    private final UserService userService;
     private ServerSocket serverSocket;
     private volatile boolean running = false;
 
     // Handles multiple clients efficiently
     private final ExecutorService clientPool = Executors.newCachedThreadPool();
 
-    public Server(Database database) {
+    public Server(Database database, ServerSide serverSide, UserService userService) {
         this.database = database;
+        this.serverSide = serverSide;
+        this.userService = userService;
     }
 
     // start the server
@@ -59,7 +65,7 @@ public class Server implements IServer, Runnable {
 
             while (running) {
                 Socket clientSocket = serverSocket.accept();
-                clientPool.submit(new ClientHandler(clientSocket));
+                clientPool.submit(new ClientHandler(clientSocket, database, serverSide, userService, null));
                 System.out.println("[SERVER] Client connected.");
             }
         } catch (Exception e) {
