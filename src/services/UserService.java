@@ -71,7 +71,7 @@ public class UserService implements IUserService {
         }
 
         // Issue session token
-        AuthToken token = new AuthToken(user.getId());
+        AuthToken token = new AuthToken(user.getId(), false);
         activeTokens.put(token.getToken(), token);
 
         return token;
