@@ -83,12 +83,12 @@ public class DatabaseTests {
     @Test
     public void testEventTimeslotLink() {
         UUID eventId = UUID.randomUUID();
-        Event e = new Event(eventId, "Show", "Desc", LocalDate.now(), LocalDate.now().plusDays(1));
+        Event e = new Event(eventId, "Show", "Desc", LocalDate.now(), LocalTime.NOON);
         UUID chartId = UUID.randomUUID();
         Timeslot t = new Timeslot(UUID.randomUUID(), eventId, LocalDate.now(), LocalTime.NOON, 120, chartId);
         assertEquals(e.getId(), t.getEventId());
     }
-
+    
     //Tests the bookSeats core function
     @Test
     public void testDatabaseBookSeats() {

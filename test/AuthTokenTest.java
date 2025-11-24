@@ -17,7 +17,7 @@ class AuthTokenTest {
     @Test
     void testTokenCreation() {
         UUID userId = UUID.randomUUID();
-        AuthToken token = new AuthToken(userId);
+        AuthToken token = new AuthToken(userId, false);
 
         assertNotNull(token.getToken());
         assertEquals(userId, token.getUserId());
@@ -25,13 +25,13 @@ class AuthTokenTest {
 
     @Test
     void testTokenNotExpiredInitially() {
-        AuthToken token = new AuthToken(UUID.randomUUID());
+        AuthToken token = new AuthToken(UUID.randomUUID(), false);
         assertFalse(token.isExpired());
     }
 
     @Test
     void testTokenExpirationMock() throws InterruptedException {
-        AuthToken token = new AuthToken(UUID.randomUUID());
+        AuthToken token = new AuthToken(UUID.randomUUID(), false);
 
 
         assertTrue(token.isExpired());

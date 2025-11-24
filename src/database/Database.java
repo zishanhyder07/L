@@ -61,6 +61,11 @@ public class Database implements IDatabase {
         persistence = loadedPersistence;
     }
 
+    //getter method for all available shows. 
+    public ArrayList<Event> getAllEvents() {
+        return events; 
+    }
+
     //Finds an Event by its ID
     //Returns null if not found
     private Event findEventById(UUID id) {

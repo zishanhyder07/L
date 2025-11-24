@@ -102,15 +102,12 @@ See test failure details in your IDE or console output for specific issues to ad
 
 ---
 
-## Who submitted which part
-
-Phase 1: Charles C. submitted on Vocareum
-
----
 
 ## Class Documentation
 
 ### database/Database
+by Charles. 
+
 **Functionality:**
 - Central in-memory store for `Event`, `Timeslot`, `SeatingChart`, and `Reservation` entities (ArrayList-based)
 - Booking (`bookSeats`), cancellation (`cancelReservation`), availability query (`getAvailableSeats`)
@@ -129,6 +126,8 @@ Phase 1: Charles C. submitted on Vocareum
 - Consults `PricingRule` objects for dynamic pricing logic
 
 ### database/FilePersistence
+by Srishti. 
+
 **Functionality:**
 - Low-level disk I/O: serialize/deserialize data to a file
 - Atomic write using a temporary file and rename
@@ -526,6 +525,8 @@ Phase 1: Charles C. submitted on Vocareum
 - Ensures passwords are never stored in plaintext
 
 ### client/Client.java
+by Sneha. 
+
 **Functionality:**
 - Establishes a TCP socket connection to the server (connect(host, port)).
 - Sends text-based protocol commands using send(String message).
@@ -545,6 +546,7 @@ Phase 1: Charles C. submitted on Vocareum
 - Later GUI client will communicate through this Client and not directly with the database.
 
 ### client/ClientProtocol
+by Sneha. 
 
 **Functionality:**
 - Builds standardized text commands that the client sends to the server.
@@ -560,10 +562,40 @@ Phase 1: Charles C. submitted on Vocareum
 **Tested by:**
 -  
 
+### server/Server
+by Srishti. 
+
+**Functionality:**
+- Allows multiple clients to connect to a server on many threads and individually begin to execute commands regarding booking system.
+- Confirms/denies connection made to client side. 
+
+**Tested by:**
+-  
+
 **Relationships:**
-- Used by Client to construct valid text-based commands sent to the server.
-- Provides a single source of truth for command formatting, ensuring the client and server follow the same structure.
-- Encapsulates protocol rules, so changes to command formats require updates in only one place.
+- Establishes connection with Client.java. 
+- Works in tandem with ClientHandler to execute commands once connection has been made. 
+
+### server/ClientHandler
+by Srishti. 
+
+**Functionality:**
+- Executes standardized text commands that the client sends to the server by parsing the imputed strings and proceeding to interpret valid commands. 
+- Encodes actions such as:
+- `LOGIN user pass`
+- `REGISTER user pass`
+- `GET_SHOWS`
+- `GET_SEATS showId`
+- `RESERVE showId seatId`
+- `ADMIN_CREATE_SHOW name date time chartId`
+- Ensures consistency between client requests and server-side parsing.
+
+**Tested by:**
+-  
+
+**Relationships:**
+- Used by Server side as actual base from which commands are executed. 
+- Works with ClientProtocol to recieve command strings and interpret them. 
 
 ### interfaces/IEvent
 **Functionality:**
@@ -691,6 +723,8 @@ Phase 1: Charles C. submitted on Vocareum
 - Provides login, registration, and token validation
 
 ### interfaces/IClient
+by Sneha. 
+
 **Functionality:**
 - Defines the minimal contract for any client implementation.
 - Abstracts low-level networking details behind four simple operations: `connect`, `send`, `receive`, and `close`.
@@ -699,6 +733,30 @@ Phase 1: Charles C. submitted on Vocareum
 **Relationships:**
 - Implemented by `client/Client`
 - Defines the standard communication contract for any client in the system
+
+- ### interfaces/IClientHandler
+- by Srishti.
+- 
+**Functionality:**
+-Interface for class which interprets and executes the commands of each individual client. 
+- Accepts commands generated on the client side by ClientProtocol.java.
+- 
+**Relationships:**
+- Implemented by `server/ClientHandler`
+
+- ### interfaces/IServer
+- by Srishti.
+- 
+**Functionality:**
+- Defines the minimal contract for any server implementation.
+- Server-Client network I/O (TCP standard) is abstracted and predicted through this interface (for the server end).
+- Allows for a server to be built which supports multiple clients and is thread-safe!
+
+**Relationships:**
+- Implemented by `server/Server`
+- Defines the standard communication contract for any server in the system
+
+
 
 
 ````
