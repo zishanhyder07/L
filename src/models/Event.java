@@ -3,6 +3,7 @@ package models;
 import interfaces.IEvent;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -21,20 +22,20 @@ public class Event implements Serializable, IEvent {
     private UUID id; // Unique ID for this event
     private String name; // Event name (shown to users)
     private String description; // Short description for listings
-    private LocalDate startDate; // Start date
-    private LocalDate endDate; // End date
+    private LocalDate date; // Start date
+    private LocalTime time; // Time of the event
 
     //Empty constructor
     public Event() {
     }
 
     // Constructor that sets everything at once
-    public Event(UUID id, String name, String description, LocalDate startDate, LocalDate endDate) {
+    public Event(UUID id, String name, String description, LocalDate date, LocalTime time) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.startDate = startDate;
-        this.endDate = endDate;
+        this.date = date;
+        this.time = time;
     }
 
     // Get event ID
@@ -68,23 +69,23 @@ public class Event implements Serializable, IEvent {
     }
 
     // Get start date
-    public LocalDate getStartDate() {
-        return startDate;
+    public LocalDate getDate() {
+        return date;
     }
 
     // Set start date
-    public void setStartDate(LocalDate startDate) {
-        this.startDate = startDate;
+    public void setDate(LocalDate date) {
+        this.date = date;
     }
 
     // Get end date
-    public LocalDate getEndDate() {
-        return endDate;
+    public LocalTime getTime() {
+        return time;
     }
 
     // Set end date
-    public void setEndDate(LocalDate endDate) {
-        this.endDate = endDate;
+    public void setTime(LocalTime time) {
+        this.time = time;
     }
 
     // Checks equal by id so maps and sets don't get confused with eachother

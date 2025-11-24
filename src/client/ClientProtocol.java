@@ -1,5 +1,7 @@
 package client;
 
+import java.util.UUID;
+
 /**
  * Utility class that builds simple text commands
  * sent from the client to the server.

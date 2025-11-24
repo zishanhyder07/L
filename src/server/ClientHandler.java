@@ -31,7 +31,7 @@ public class ClientHandler implements IClientHandler, Runnable {
     private Database database;
     private final Socket socket;
 
-    ClientHandler(Socket socket) {
+    public ClientHandler(Socket socket) {
         this.socket = socket;
     }
 
@@ -54,7 +54,7 @@ public class ClientHandler implements IClientHandler, Runnable {
 
     // Parses and handles client text commands
     @Override
-    private String handleCommand(String msg) {
+    public String handleCommand(String msg) {
         try {
             String[] parts = msg.split(" ");
             String command = parts[0].toUpperCase();

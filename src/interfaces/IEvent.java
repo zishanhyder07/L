@@ -28,11 +28,10 @@ public interface IEvent {
 
     void setDescription(String description);
 
-    LocalDate getStartDate();
+    LocalDate getDate();
 
-    void setStartDate(LocalDate startDate);
+    void setDate(LocalDate date);
 
-    LocalDate getEndDate();
-
-    void setEndDate(LocalDate endDate);
+    LocalTime getTime();
+    void setTime(LocalTime time);
 }

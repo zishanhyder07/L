@@ -105,8 +105,8 @@ public class Show {
      *
      * @return Event start date
      */
-    public LocalDate getEventStartDate() {
-        return event.getStartDate();
+    public LocalDate getEventDate() {
+        return event.getDate();
     }
 
     /**
@@ -114,8 +114,8 @@ public class Show {
      *
      * @return Event end date
      */
-    public LocalDate getEventEndDate() {
-        return event.getEndDate();
+    public LocalTime getEventTime() {
+        return event.getTime();
     }
 
     /**
