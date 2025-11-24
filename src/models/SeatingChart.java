@@ -44,8 +44,8 @@ public class SeatingChart implements Serializable, ISeatingChart {
     public static SeatingChart createLoebPlayhouse() {
         SeatingChart chart = new SeatingChart(UUID.randomUUID(), "LOEB_PLAYHOUSE", 26, 31, "Loeb Playhouse Main Floor");
         String[] rowLabels =
-                { "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
-                 "T", "U", "V", "W", "X", "Y", "Z" };
+        { "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
+          "T", "U", "V", "W", "X", "Y", "Z" };
 
         for (int row = 0; row < rowLabels.length; row++) {
             String rowLabel = rowLabels[row];
@@ -94,17 +94,17 @@ public class SeatingChart implements Serializable, ISeatingChart {
     // Helper method to get row configuration for Loeb Playhouse main floor
     private static List<String> getLoebRowConfiguration(String row) {
         String[] rowLabels = { "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
-                "T", "U", "V", "W", "X", "Y", "Z" };
+            "T", "U", "V", "W", "X", "Y", "Z" };
         String[][] rowConfigs = new String[][] {
             {
-                        "111", "109", "107", "105", "103", "101", "AISLE3",
-                        "7", "6", "5", "4", "3", "2", "1", "AISLE2",
-                        "102", "104", "106", "108", "110", "112"
+                "111", "109", "107", "105", "103", "101", "AISLE3",
+                "7", "6", "5", "4", "3", "2", "1", "AISLE2",
+                "102", "104", "106", "108", "110", "112"
             }, // A
             {
-                        "111", "109", "107", "105", "103", "101", "AISLE3",
-                        "8", "7", "6", "5", "4", "3", "2", "1", "AISLE2",
-                        "102", "104", "106", "108", "110", "112"
+                "111", "109", "107", "105", "103", "101", "AISLE3",
+                "8", "7", "6", "5", "4", "3", "2", "1", "AISLE2",
+                "102", "104", "106", "108", "110", "112"
             }, //B
             {       "111", "109", "107", "105", "103", "101", "AISLE3",
                     "8", "7", "6", "5", "4", "3", "2", "1", "AISLE2",
@@ -238,7 +238,7 @@ public class SeatingChart implements Serializable, ISeatingChart {
                 "5", "4", "3", "2", "1", "AISLE2", "102", "104", "106", "108", "110",
                 "112", "114" }, //FF
             { "111", "109", "107", "105", "103", "AISLE3", "11", "10", "9", "8", "7",
-                    "6", "5", "4", "3", "2", "1", "AISLE2", "102", "104", "106", "108", "110" }, //GG
+                "6", "5", "4", "3", "2", "1", "AISLE2", "102", "104", "106", "108", "110" }, //GG
             { "111", "109", "107", "105", "103", "AISLE3", "11", "10", "9", "8", "7",
               "6", "5", "4", "3", "2", "1", "AISLE2", "102", "104", "106", "108", "110" }, //HH
             { "111", "109", "107", "105", "103", "AISLE3", "12", "11", "10", "9", "8",
