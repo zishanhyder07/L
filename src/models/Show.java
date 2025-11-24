@@ -15,12 +15,12 @@ import java.util.UUID;
  *
  */
 
- public class Show {
-     private final Event event; //parent event for the show
-     private final LocalDate showDate; //date that this show occurs
-     private final LocalTime showTime;  //time that this show occurs
-     private final UUID showId; //the uniqye identifier/ID for this Show instance
-     private SeatingChart seatingChart; //seating chart specific to the show
+public class Show {
+    private final Event event; //parent event for the show
+    private final LocalDate showDate; //date that this show occurs
+    private final LocalTime showTime;  //time that this show occurs
+    private final UUID showId; //the uniqye identifier/ID for this Show instance
+    private SeatingChart seatingChart; //seating chart specific to the show
 
     /**
      * Constructs a new Show for a given Event, date, and time.
