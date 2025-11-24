@@ -43,8 +43,9 @@ public class SeatingChart implements Serializable, ISeatingChart {
     //Set a seat at a specific row/column
     public static SeatingChart createLoebPlayhouse() {
         SeatingChart chart = new SeatingChart(UUID.randomUUID(), "LOEB_PLAYHOUSE", 26, 31, "Loeb Playhouse Main Floor");
-        String[] rowLabels = { "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
-                "T", "U", "V", "W", "X", "Y", "Z" };
+        String[] rowLabels =
+                { "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
+                 "T", "U", "V", "W", "X", "Y", "Z" };
 
         for (int row = 0; row < rowLabels.length; row++) {
             String rowLabel = rowLabels[row];
