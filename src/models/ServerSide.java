@@ -35,7 +35,7 @@ public class ServerSide implements IServerSide {
      * @param seatingChartId ID of the seating chart to use (not currently used)
      */
     @Override
-    public void createShow(String name, LocalDate date, LocalTime time, UUID seatingChartId) {
+    public void createShow(String name, LocalDate date, LocalTime time, int seatingChartId) {
         // Create a simple Event object for this show
         Event event = new Event(UUID.randomUUID(), name, "", date, time);
 
