@@ -13,8 +13,8 @@
 
 ## Who submitted which part
 
-Phase 1: Charles C. submitted on Vocareum
-Phase 2: 
+- Phase 1: Charles C. submitted on Vocareum
+- Phase 2: 
 
 ---
 
