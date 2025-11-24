@@ -560,10 +560,38 @@ Phase 1: Charles C. submitted on Vocareum
 **Tested by:**
 -  
 
+### server/Server
+
+**Functionality:**
+- Allows multiple clients to connect to a server on many threads and individually begin to execute commands regarding booking system.
+- Confirms/denies connection made to client side. 
+
+**Tested by:**
+-  
+
 **Relationships:**
-- Used by Client to construct valid text-based commands sent to the server.
-- Provides a single source of truth for command formatting, ensuring the client and server follow the same structure.
-- Encapsulates protocol rules, so changes to command formats require updates in only one place.
+- Establishes connection with Client.java. 
+- Works in tandem with ClientHandler to execute commands once connection has been made. 
+
+### server/ClientHandler
+
+**Functionality:**
+- Executes standardized text commands that the client sends to the server by parsing the imputed strings and proceeding to interpret valid commands. 
+- Encodes actions such as:
+- `LOGIN user pass`
+- `REGISTER user pass`
+- `GET_SHOWS`
+- `GET_SEATS showId`
+- `RESERVE showId seatId`
+- `ADMIN_CREATE_SHOW name date time chartId`
+- Ensures consistency between client requests and server-side parsing.
+
+**Tested by:**
+-  
+
+**Relationships:**
+- Used by Server side as actual base from which commands are executed. 
+- Works with ClientProtocol to recieve command strings and interpret them. 
 
 ### interfaces/IEvent
 **Functionality:**
@@ -699,6 +727,26 @@ Phase 1: Charles C. submitted on Vocareum
 **Relationships:**
 - Implemented by `client/Client`
 - Defines the standard communication contract for any client in the system
+
+- ### interfaces/IClientHandler 
+**Functionality:**
+-Interface for class which interprets and executes the commands of each individual client. 
+- Accepts commands generated on the client side by ClientProtocol.java.
+- 
+**Relationships:**
+- Implemented by `server/ClientHandler`
+
+- ### interfaces/IServer
+**Functionality:**
+- Defines the minimal contract for any server implementation.
+- Server-Client network I/O (TCP standard) is abstracted and predicted through this interface (for the server end).
+- Allows for a server to be built which supports multiple clients and is thread-safe!
+
+**Relationships:**
+- Implemented by `server/Server`
+- Defines the standard communication contract for any server in the system
+
+
 
 
 ````
