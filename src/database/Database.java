@@ -18,11 +18,10 @@ import java.util.*;
  * Data is stored in memory (ArrayLists) and saved to disk when needed,
  * so the data persists even when the program restarts.
  * 
- * @author Charles C, Srishti Shenoy (shenoy21)
+ * @author Charles C, Srishti Shenoy (shenoy21), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public class Database implements IDatabase {

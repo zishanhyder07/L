@@ -8,11 +8,10 @@ import java.io.IOException;
  * Handles file-based persistence for saving and loading database state to disk.
  * Abstracts file I/O operations for the database system.
  *
- * @author Charles C
+ * @author Charles C, L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public interface IFilePersistence {

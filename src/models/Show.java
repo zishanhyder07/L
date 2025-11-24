@@ -11,14 +11,16 @@ import java.util.UUID;
  *
  * @author Ish Balaji
  *
+ * @version November 10, 2025
+ *
  */
 
  public class Show {
-    private final Event event; //parent event for the show
-    private final LocalDate showDate; //date that this show occurs
-    private final LocalTime showTime;  //time that this show occurs
-    private final UUID showId; //the uniqye identifier/ID for this Show instance
-    private SeatingChart seatingChart; //seating chart specific to the show
+     private final Event event; //parent event for the show
+     private final LocalDate showDate; //date that this show occurs
+     private final LocalTime showTime;  //time that this show occurs
+     private final UUID showId; //the uniqye identifier/ID for this Show instance
+     private SeatingChart seatingChart; //seating chart specific to the show
 
     /**
      * Constructs a new Show for a given Event, date, and time.

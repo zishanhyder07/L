@@ -9,11 +9,10 @@ import java.util.*;
  *
  * Represents a collection of seats in a 2D grid layout.
  * 
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
  *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public class SeatingChart implements Serializable, ISeatingChart {
@@ -44,8 +43,9 @@ public class SeatingChart implements Serializable, ISeatingChart {
     //Set a seat at a specific row/column
     public static SeatingChart createLoebPlayhouse() {
         SeatingChart chart = new SeatingChart(UUID.randomUUID(), "LOEB_PLAYHOUSE", 26, 31, "Loeb Playhouse Main Floor");
-        String[] rowLabels = { "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
-                "T", "U", "V", "W", "X", "Y", "Z" };
+        String[] rowLabels =
+                { "A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S",
+                 "T", "U", "V", "W", "X", "Y", "Z" };
 
         for (int row = 0; row < rowLabels.length; row++) {
             String rowLabel = rowLabels[row];

@@ -17,11 +17,9 @@ import java.util.*;
  * Covers seat, chart, reservation, event, timeslot, payment, pricing, and
  * persistence logic.
  *
- * @author Charles C (chin134)
+ * @author Charles C (chin134), L21
  *
- * @lab L21
- *
- * @date Nov 10 2025
+ * @version Nov 10 2025
  */
 
 public class DatabaseTests {
@@ -511,7 +509,17 @@ public class DatabaseTests {
         List<String> ids = new ArrayList<>(Arrays.asList("A1", "A2"));
 
         //Create reservation with invalid status - should handle gracefully
-        Reservation r = new Reservation(rid, uid, tid, ids, 2, new BigDecimal("20.00"), "INVALID_STATUS", Instant.now());
+        Reservation r = new Reservation(
+                rid,
+                uid,
+                tid,
+                ids,
+                2,
+                new BigDecimal("20.00"),
+                "INVALID_STATUS",
+                Instant.now()
+        );
+
         assertEquals("INVALID_STATUS", r.getStatus()); //Should accept whatever status was given
     }
 

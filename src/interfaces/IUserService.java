@@ -5,6 +5,10 @@ import javax.naming.AuthenticationException;
 
 /**
  * Interface defining user account operations such as registration, login, and account management.
+ *
+ * @author Zishan Hyder
+ *
+ * @version November 20, 2025
  */
 public interface IUserService {
 
@@ -28,7 +32,7 @@ public interface IUserService {
      * @throws AuthenticationException if the credentials are invalid
      */
 
-    AuthToken login (String username, String password) throws AuthenticationException;
+    AuthToken login(String username, String password) throws AuthenticationException;
 
     /**
      * Deletes a user account permanently.
