@@ -1,6 +1,8 @@
 package server;
 
 import database.Database;
+import interfaces.IClientHandler;
+
 import java.util.*; 
 import java.io.*;
 import java.net.*;
@@ -46,7 +48,8 @@ public class ClientHandler implements IClientHandler, Runnable {
     }
 
     // Parses and handles client text commands
-    private String handleCommand(String msg) {
+    @Override
+    public String handleCommand(String msg) {
         try {
             String[] parts = msg.split(" ");
             String command = parts[0].toUpperCase();
