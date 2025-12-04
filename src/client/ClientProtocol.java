@@ -1,5 +1,6 @@
 package client;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -26,13 +27,14 @@ public class ClientProtocol {
     }
 
     /** Request seat info for a specific show. */
-    public static String getSeats(int showId) {
+    public static String getSeats(UUID showId) {
         return "GET_SEATS " + showId;
     }
 
     /** Attempt to reserve a seat. */
-    public static String reserve(int showId, String seatId) {
-        return "RESERVE " + showId + " " + seatId;
+    public static String reserve(UUID userId, UUID timeslotId, List<String> seatIds) {
+        String seats = String.join(",", seatIds);
+        return "RESERVE " + userId + " " + timeslotId + " " + seats;
     }
 
     //** Cancel a booking. */
