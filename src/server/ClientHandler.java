@@ -93,8 +93,26 @@ public class ClientHandler implements IClientHandler, Runnable {
                 }
 
                 case "GET_SHOWS": {
-                    return "SHOWS " + database.getAllEvents().size();
+                    var shows = database.getAllEvents();
+
+                    if (shows.isEmpty()) {
+                        return "SHOWS 0";
+                    }
+
+                    StringBuilder sb = new StringBuilder();
+                    sb.append("SHOWS ").append(shows.size()).append("\n");
+
+                    for (var show : shows) {
+                        sb.append(show.getId()).append("|")
+                                .append(show.getName()).append("|")
+                                .append(show.getDate()).append("|")
+                                .append(show.getTime()).append("|")
+                                .append("\n");
+                    }
+
+                    return sb.toString().trim();
                 }
+
 
                 case "GET_SEATS": {
                     if (parts.length < 2) return "ERROR: Missing show timeslot ID";
