@@ -1,19 +1,20 @@
 package server;
 
 import database.Database;
-import models.ServerSide;
-import services.UserService; 
 import interfaces.IClientHandler;
-import models.AuthToken; 
+import models.AuthToken;
+import models.ServerSide;
+import services.UserService;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
-import java.time.*;
 
 /**
  * ClientHandler
@@ -43,15 +44,19 @@ public class ClientHandler implements IClientHandler, Runnable {
     private Database database;
     private ServerSide serverside; 
     private UserService userservice; 
-    private AuthToken token; 
+    private AuthToken token;
+    private boolean loggedIn = false;
     private final Socket socket;
+
+    private boolean requireLogin() {
+        return loggedIn && token != null;
+    }
 
     public ClientHandler(Socket socket, Database db, ServerSide serverSide, UserService userService, AuthToken token) {
         this.socket = socket;
         this.database = db;
         this.serverside = serverSide;
         this.userservice = userService;
-        this.token = token; 
     }
 
     @Override
@@ -83,14 +88,20 @@ public class ClientHandler implements IClientHandler, Runnable {
 
                 // note to self: remember to check for admin authorisation using authtoken class
                 case "ADMIN_CREATE_SHOW": {
+                    if (!requireLogin()) return "ERROR: Must login first";
+                    if (!token.isAdmin()) return "ERROR: Admin privileges required";
+
                     if (parts.length < 5) return "ERROR: Missing parameters";
+
                     String name = parts[1];
                     LocalDate date = LocalDate.parse(parts[2]);
                     LocalTime time = LocalTime.parse(parts[3]);
                     int chartID = Integer.parseInt(parts[4]);
+
                     serverside.createShow(name, date, time, chartID);
-                    return "SHOW CREATED SUCCESSFULLY"; 
+                    return "SHOW CREATED SUCCESSFULLY";
                 }
+
 
                 case "GET_SHOWS": {
                     var shows = database.getAllEvents();
@@ -123,18 +134,24 @@ public class ClientHandler implements IClientHandler, Runnable {
                 }
 
                 case "RESERVE": {
-                    if (parts.length < 4) return "ERROR: Missing parameters";
-                    UUID userId = UUID.fromString(parts[1]);
-                    UUID timeslotId = UUID.fromString(parts[2]);
-                    List<String> seatIds = Arrays.asList(parts[3].split(","));
-                    var reservation = database.bookSeats(userId, timeslotId, seatIds);
+                    if (!requireLogin()) return "ERROR: Must login first";
+
+                    if (parts.length < 3) return "ERROR: Missing parameters";
+
+                    UUID timeslotId = UUID.fromString(parts[1]);
+                    List<String> seatIds = Arrays.asList(parts[2].split(","));
+
+                    var reservation = database.bookSeats(token.getUserId(), timeslotId, seatIds);
                     if (reservation == null) return "ERROR: Could not book seats";
-                    database.save(); // persisting in file i/o
-                    return "BOOKED" + reservation.getId();
+
+                    database.save();
+                    return "BOOKED " + reservation.getId();
                 }
 
+
                 case "CANCEL": {
-                    if (parts.length < 2) return "ERROR: Missing reservationId";
+                    if (!requireLogin()) return "ERROR: Must login first";
+
                     UUID reservationId = UUID.fromString(parts[1]);
 
                     boolean ok = database.cancelReservation(reservationId);
@@ -144,13 +161,16 @@ public class ClientHandler implements IClientHandler, Runnable {
                     return "CANCELLED";
                 }
 
+
                 case "LOGIN": {
                     if (parts.length < 3) return "ERROR: Missing username or password";
-                    String username = parts[1]; 
+                    String username = parts[1];
                     String password = parts[2];
-                    AuthToken token = userservice.login(username, password); 
-                    return "LOGIN_SUCCESS TOKEN=" + token.getToken();
-                    
+
+                    this.token = userservice.login(username, password);
+                    this.loggedIn = true;
+
+                    return "LOGIN_SUCCESS TOKEN=" + this.token.getToken();
                 }
 
                 case "REGISTER": {
