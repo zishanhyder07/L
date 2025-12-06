@@ -27,8 +27,8 @@ public class ClientProtocol {
     }
 
     /** Request seat info for a specific show. */
-    public static String getSeats(UUID showId) {
-        return "GET_SEATS " + showId;
+    public static String getSeats(UUID timeslotId) {
+        return "GET_SEATS " + timeslotId;
     }
 
     /** Attempt to reserve a seat. */
