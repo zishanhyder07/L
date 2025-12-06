@@ -63,19 +63,32 @@ public class ClientHandler implements IClientHandler, Runnable {
     public void run() {
         try (BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
              PrintWriter out = new PrintWriter(socket.getOutputStream(), true)) {
+
             out.println("CONNECTED");
 
             String line;
             while ((line = in.readLine()) != null) {
-                //calls handling function defined below to evaulate input command from client
-                String response = handleCommand(line.trim()); 
+                String response = handleCommand(line.trim());
+
+                // EXIT handling
+                if (response.equals("GOODBYE")) {
+                    out.println("GOODBYE");
+                    break; // stop listening
+                }
+
+                // normal response
                 out.println(response);
             }
+
+            // Cleanup after loop breaks
+            socket.close();
+            System.out.println("[SERVER] Client disconnected cleanly.");
 
         } catch (Exception e) {
             System.out.println("[SERVER] Client disconnected.");
         }
     }
+
 
     // Parses and handles client text commands
     @Override
