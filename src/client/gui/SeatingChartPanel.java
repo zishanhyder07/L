@@ -27,6 +27,7 @@ public class SeatingChartPanel extends JPanel {
     
     // Seat button size
     private static final int SEAT_BUTTON_SIZE = 30;
+    private static final int SEAT_BUTTON_WIDTH_ACCESSIBLE = 45; // 1.5x wider
     private static final int PADDING = 5;
     private static final int ROW_LABEL_WIDTH = 40;
     private static final int COLUMN_HEADER_HEIGHT = 30;
@@ -102,7 +103,9 @@ public class SeatingChartPanel extends JPanel {
                 seatButtons[row][col] = seatButton;
                 add(seatButton);
                 
-                columnX += SEAT_BUTTON_SIZE + PADDING;
+                // Advance column position - accessible seats are wider
+                int seatWidth = "ACCESSIBLE".equals(seat.getCategory()) ? SEAT_BUTTON_WIDTH_ACCESSIBLE : SEAT_BUTTON_SIZE;
+                columnX += seatWidth + PADDING;
             }
         }
     }
@@ -112,7 +115,10 @@ public class SeatingChartPanel extends JPanel {
      */
     private JButton createSeatButton(Seat seat, int row, int col, int x, int y) {
         JButton button = new JButton();
-        button.setBounds(x, y, SEAT_BUTTON_SIZE, SEAT_BUTTON_SIZE);
+        
+        // Make accessible seats 1.25x wider
+        int buttonWidth = "ACCESSIBLE".equals(seat.getCategory()) ? SEAT_BUTTON_WIDTH_ACCESSIBLE : SEAT_BUTTON_SIZE;
+        button.setBounds(x, y, buttonWidth, SEAT_BUTTON_SIZE);
         button.setFocusPainted(false);
         button.setFont(new Font("Arial", Font.PLAIN, 8));
         button.setText(seat.getId());
