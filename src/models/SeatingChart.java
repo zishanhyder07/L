@@ -57,7 +57,7 @@ public class SeatingChart implements Serializable, ISeatingChart {
                     Seat seat = new Seat();
                     seat.setId(rowLabel + seatNum);
                     seat.setStatus("AVAILABLE");
-                    seat.setCategory(seatNum.startsWith("accessibility") ? "ACCESSIBLE" : "STANDARD");
+                    seat.setCategory(seatNum.startsWith("♿") ? "ACCESSIBLE" : "STANDARD");
                     chart.setSeat(row, col, seat);
                 }
             }
@@ -175,7 +175,7 @@ public class SeatingChart implements Serializable, ISeatingChart {
                     "102", "104", "106", "108", "110", "112", "112", "114", "116", "118", "120"
             }, //T
             {       "117", "115", "113", "111", "109", "107", "105", "103", "101", "AISLE3",
-                    "accessibility4", "accessibility3", "accessibility2", "accessibility1", "AISLE2",
+                    "♿4", "♿3", "♿2", "♿1", "AISLE2",
                     "102", "104", "106", "108", "110", "112", "114", "116", "118"
             }, //U
             {       "117", "115", "113", "111", "109", "107", "105", "103", "101", "AISLE3",
@@ -187,7 +187,7 @@ public class SeatingChart implements Serializable, ISeatingChart {
             {       "115", "113", "111", "109", "107", "105", "103", "101", "AISLE3",
                     "AISLE2", "102", "104", "106", "108", "110", "112", "114", "116" }, //X
             {       "115", "113", "111", "109", "107", "105", "103", "101", "AISLE3",
-                    "AISLE2", "accessibility102", "accessibility104", "110", "112", "114", "116"
+                    "AISLE2", "♿102", "♿104", "110", "112", "114", "116"
             }, //Y
             {       "115", "113", "111", "109", "107", "105", "103", "101", "AISLE3",
                     "AISLE2", "110", "112", "114", "116"
